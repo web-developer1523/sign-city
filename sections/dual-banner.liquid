@@ -1,0 +1,113 @@
+<section class="dual-banner">
+  <div class="section--page-width">
+    <div class="dual-banner-wrapper">
+      <!-- Left Banner -->
+      <div class="banner-item">
+        {% if section.settings.left_image != blank %}
+          <img
+            src="{{ section.settings.left_image | image_url: width: 1200 }}"
+            alt="banner"
+            loading="lazy"
+            width="600"
+            height="500"
+          >
+        {% endif %}
+
+        <div class="banner-content left">
+          <h2>{{ section.settings.left_heading }}</h2>
+          <p>{{ section.settings.left_text }}</p>
+          <a href="{{ section.settings.left_btn_link }}" class="btn">
+            {{ section.settings.left_btn_text }}
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Banner -->
+      <div class="banner-item">
+        {% if section.settings.right_image != blank %}
+          <img
+            src="{{ section.settings.right_image | image_url: width: 1200 }}"
+            alt="banner"
+            loading="lazy"
+            width="600"
+            height="500"
+          >
+        {% endif %}
+
+        <div class="banner-content right">
+          <h2>{{ section.settings.right_heading }}</h2>
+          <p>{{ section.settings.right_text }}</p>
+          <a href="{{ section.settings.left_btn_link }}" class="btn">
+            {{ section.settings.left_btn_text }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+{% schema %}
+{
+  "name": "Dual Image Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Image"
+    },
+    {
+      "type": "text",
+      "id": "left_heading",
+      "label": "Left Heading",
+    },
+    {
+      "type": "text",
+      "id": "left_text",
+      "label": "Left Text",
+    },
+    {
+      "type": "url",
+      "id": "left_btn_link",
+      "label": "Left Button Link"
+    },
+    {
+      "type": "text",
+      "id": "left_btn_text",
+      "label": "Left Button Text",
+    },
+
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Image"
+    },
+    {
+      "type": "text",
+      "id": "right_heading",
+      "label": "Right Heading",
+    },
+    {
+      "type": "text",
+      "id": "right_text",
+      "label": "Right Text",
+    },
+    {
+      "type": "url",
+      "id": "right_btn_link",
+      "label": "Right Button Link"
+    },
+    {
+      "type": "text",
+      "id": "right_btn_text",
+      "label": "Right Button Text",
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dual Image Banner"
+    }
+  ]
+}
+{% endschema %}
