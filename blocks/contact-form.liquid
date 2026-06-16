@@ -22,7 +22,11 @@
 {% endif %}
   </div>
   <div>
-    <h2>Send us message</h2>
+    <h2>Send us a message</h2>
+    <div class="contact-form-imp">
+      <p><strong>ABN:</strong> 37 295 801 915</p>
+      <p><strong>Trading hours:</strong> 8am to 4pm Mon to Fri</p>
+    </div>
     {% assign form_id = block.id | default: section.id | prepend: 'ContactForm-' %}
     {%- form 'contact', id: form_id, class: 'contact-form__form' -%}
       <input

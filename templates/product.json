@@ -156,11 +156,38 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "text_cpnwPh": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>Ordering 10 or more? <a href=\"/pages/contact\" title=\"Contact\">Contact us</a> for bulk pricing</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
                 "text_xrnftG",
-                "price_tVjtKg"
+                "price_tVjtKg",
+                "text_cpnwPh"
               ]
             },
             "divider_VJhene": {
@@ -216,12 +243,28 @@
                 },
                 "accelerated-checkout": {
                   "type": "accelerated-checkout",
+                  "disabled": true,
                   "static": true,
                   "settings": {},
                   "blocks": {}
                 }
               },
               "block_order": []
+            },
+            "button_xNGemX": {
+              "type": "button",
+              "name": "t:names.button",
+              "settings": {
+                "label": "Want this decorated with your logo? Get a quote →",
+                "link": "shopify://pages/custom-branding",
+                "open_in_new_tab": false,
+                "style_class": "button",
+                "width": "custom",
+                "custom_width": 100,
+                "width_mobile": "custom",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
             },
             "text_aEtTtq": {
               "type": "text",
@@ -255,6 +298,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "button_xNGemX",
             "text_aEtTtq"
           ]
         }

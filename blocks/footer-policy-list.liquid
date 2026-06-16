@@ -3,7 +3,49 @@
   <anchored-popover-component
     data-hover-triggered="true"
   >
-    <button
+       <ul
+        class="
+          policy_list list-unstyled
+          custom-typography
+          {% if block.settings.font_size != "" %}custom-font-size{% endif %}
+        "
+        style="display: flex;align-items: center;"
+      >
+            <li>
+              <a
+                href="/policies/terms-of-service"
+                class="footer-utilities__text"
+              >
+                Terms & Conditions
+              </a>
+            </li>
+            <li>
+              <a
+                href="/policies/privacy-policy"
+                class="footer-utilities__text"
+              >
+                Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a
+                href="/policies/refund-policy"
+                class="footer-utilities__text"
+              >
+                Returns & Refunds Policy
+              </a>
+            </li>
+            <li>
+              <a
+                href="/policies/shipping-policy"
+                class="footer-utilities__text"
+              >
+                Shipping Policy
+              </a>
+            </li>
+          
+      </ul> 
+     {% comment %} <button
       class="policy-list-trigger button-unstyled"
       popovertarget="terms-policies-popover"
       popovertargetaction="toggle"
@@ -12,21 +54,73 @@
       {{ block.shopify_attributes }}
     >
       {{ 'content.terms_and_policies' | t }}
-    </button>
+    </button>   {% endcomment %}
+    
     <div
       class="terms-policies-popover color-{{ settings.popover_color_scheme }}"
       id="terms-policies-popover"
       popover="auto"
       ref="popover"
     >
-      <ul
+      {% comment %} <ul
         class="
           policy_list list-unstyled
           custom-typography
           {% if block.settings.font_size != "" %}custom-font-size{% endif %}
         "
       >
+            <li>
+              <a
+                href="/pages/terms-conditions"
+                class="footer-utilities__text"
+              >
+                Terms & Condition
+              </a>
+            </li>
+                        <li>
+              <a
+                href="/pages/privacy-policy"
+                class="footer-utilities__text"
+              >
+                Privacy Policy
+              </a>
+            </li>
+                        <li>
+              <a
+                href="/pages/refund-policy"
+                class="footer-utilities__text"
+              >
+                Return Policy
+              </a>
+            </li>
+                        <li>
+              <a
+                href="/pages/shipping-policy"
+                class="footer-utilities__text"
+              >
+                Shipping policy
+              </a>
+            </li>
+                        <li>
+              <a
+                href="/pages/decoration-artwork-policy"
+                class="footer-utilities__text"
+              >
+                Decoration & Artwork Policy
+              </a>
+            </li>
+          
+      </ul> {% endcomment %}
+       <ul
+        class="
+          policy_list list-unstyled
+          custom-typography
+          {% if block.settings.font_size != "" %}custom-font-size{% endif %}
+        "
+      >
+
         {%- for policy in shop.policies -%}
+        
           {%- if policy != blank -%}
             <li>
               <a
@@ -38,7 +132,7 @@
             </li>
           {%- endif -%}
         {%- endfor -%}
-      </ul>
+      </ul> 
     </div>
   </anchored-popover-component>
 {% endif %}

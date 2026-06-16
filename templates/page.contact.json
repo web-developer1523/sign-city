@@ -84,7 +84,7 @@
         "text_RtAYWx": {
           "type": "text",
           "settings": {
-            "text": "<p>Contact</p>",
+            "text": "<h1>Contact</h1>",
             "width": "fit-content",
             "max_width": "narrow",
             "alignment": "left",
@@ -112,9 +112,9 @@
       ],
       "name": "t:names.hero",
       "settings": {
-        "custom_class": "contact_bnr",
+        "custom_class": "",
         "media_type_1": "image",
-        "image_1": "shopify://shop_images/20333.jpg",
+        "image_1": "shopify://shop_images/contact_banner.jpg",
         "bnr_btn_url": "",
         "bnr_btn_class": "",
         "bnr_btn_name": "",
@@ -248,7 +248,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p><a href=\"mailto:artwork@tintcity.com.au\" title=\"mailto:artwork@tintcity.com.au\">artwork@tintcity.com.au</a></p>",
+                    "text": "<p><a href=\"mailto:support@shirtcity.com.au\" title=\"mailto:support@shirtcity.com.au\">support@shirtcity.com.au</a></p>",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
@@ -418,7 +418,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Unit 4/7 Hennessy Road, South Bunbury, Western Australia</p>",
+                    "text": "<p>Unit 4, 7 Hennessy Road, Bunbury WA 6230 </p>",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
@@ -493,6 +493,7 @@
       ],
       "name": "t:names.contact_form",
       "settings": {
+        "custom_class": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",

@@ -88,7 +88,7 @@
         "text_eq9Gkz": {
           "type": "text",
           "settings": {
-            "text": "<h3>Simple, strong, and built to perform.</h3>",
+            "text": "<h4>Simple, strong, and built to perform.</h4>",
             "width": "fit-content",
             "max_width": "narrow",
             "alignment": "left",
@@ -136,7 +136,7 @@
       "settings": {
         "custom_class": "cst-top banner",
         "media_type_1": "image",
-        "image_1": "shopify://shop_images/ChatGPT_Image_May_7_2026_04_10_27_PM.png",
+        "image_1": "shopify://shop_images/ChatGPT_Image_May_7_2026_05_21_42_PM.png",
         "bnr_btn_url": "",
         "bnr_btn_class": "",
         "bnr_btn_name": "",
@@ -160,8 +160,8 @@
         "section_height_custom": 50,
         "color_scheme": "scheme-5",
         "toggle_overlay": true,
-        "overlay_color": "#00000026",
-        "overlay_style": "gradient",
+        "overlay_color": "#3d3c3c59",
+        "overlay_style": "solid",
         "gradient_direction": "to top",
         "blurred_reflection": false,
         "reflection_opacity": 75,
@@ -387,6 +387,7 @@
       ],
       "name": "t:names.multicolumn",
       "settings": {
+        "custom_class": "cst-multi-column",
         "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -424,7 +425,7 @@
           "settings": {
             "content_direction": "row",
             "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
+            "horizontal_alignment": "flex-start",
             "vertical_alignment": "flex-end",
             "align_baseline": true,
             "horizontal_alignment_flex_direction_column": "flex-start",
@@ -480,6 +481,7 @@
             "product_list_button_aa9N3K": {
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
+              "disabled": true,
               "settings": {
                 "label": "View all",
                 "open_in_new_tab": false,
@@ -589,11 +591,11 @@
       },
       "name": "t:names.products_carousel",
       "settings": {
-        "collection": "biz-collection",
+        "collection": "feature-products",
         "product_list_class": "cst-biz-collection",
-        "layout_type": "carousel",
+        "layout_type": "grid",
         "carousel_on_mobile": false,
-        "max_products": 11,
+        "max_products": 4,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
@@ -603,7 +605,7 @@
         "icons_shape": "circle",
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
-        "gap": 28,
+        "gap": 0,
         "color_scheme": "scheme-1",
         "padding-block-start": 48,
         "padding-block-end": 48
@@ -711,8 +713,8 @@
         "section_height_custom": 50,
         "color_scheme": "scheme-5",
         "toggle_overlay": true,
-        "overlay_color": "#00000026",
-        "overlay_style": "gradient",
+        "overlay_color": "#4e4e4e66",
+        "overlay_style": "solid",
         "gradient_direction": "to top",
         "blurred_reflection": false,
         "reflection_opacity": 75,
@@ -733,7 +735,7 @@
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
             "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
             "width": "fill",
@@ -865,13 +867,15 @@
       ],
       "name": "t:names.collections_grid",
       "settings": {
+        "custom_class": "cst-collection-list",
         "collection_list": [
           "biz-collection",
           "mens-casual-wear-example-products",
-          "polos"
+          "polos",
+          "biz-care"
         ],
         "layout_type": "grid",
-        "carousel_on_mobile": false,
+        "carousel_on_mobile": true,
         "columns": 3,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
@@ -884,8 +888,8 @@
         "section_width": "page-width",
         "gap": 12,
         "color_scheme": "",
-        "padding-block-start": 59,
-        "padding-block-end": 48
+        "padding-block-start": 81,
+        "padding-block-end": 71
       }
     },
     "hero_qaGkwG": {
@@ -990,8 +994,8 @@
         "section_height_custom": 50,
         "color_scheme": "scheme-5",
         "toggle_overlay": true,
-        "overlay_color": "#00000026",
-        "overlay_style": "gradient",
+        "overlay_color": "#736d6d4d",
+        "overlay_style": "solid",
         "gradient_direction": "to top",
         "blurred_reflection": false,
         "reflection_opacity": 75,

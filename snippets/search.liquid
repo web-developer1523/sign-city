@@ -10,9 +10,11 @@
 {%- enddoc -%}
 
 {% unless style == 'none' %}
+ 
   <search-button
     class="search-action{% if display_style == 'text' %} search-action--text{% endif %}{% if class != blank %} {{ class | strip }}{% endif %}"
   >
+     {% render 'predictive-search-custom' %}
     <button
       on:click="#search-modal/showDialog"
       class="button-unstyled header-actions__action{% if display_style == 'text' %} header-actions__text-style{% endif %}"
@@ -26,7 +28,7 @@
       <span class="svg-wrapper {% if display_style != 'icon' %}desktop:hidden{% endif %}">
         {{ 'icon-search.svg' | inline_asset_content }}
       </span>
-    </button>
+    </button> 
   </search-button>
 {% endunless %}
 

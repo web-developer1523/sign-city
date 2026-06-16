@@ -1,0 +1,391 @@
+{% comment %}
+  Section: Logo Slider
+  Features:
+  - Slick slider support
+  - Clickable logos with links
+  - Desktop & mobile settings
+  - Autoplay controls
+  - Adjustable spacing
+  - Optional grayscale hover effect
+{% endcomment %}
+
+{{ 'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css' | stylesheet_tag }}
+
+<style>
+  .logo-slider-section {
+    background: {{ section.settings.bg_color }};
+    overflow: hidden;
+    max-width:1600px !important;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 40px {{ section.settings.padding_bottom }}px 40px;
+    margin-top:90px;
+  }
+
+  .logo-slider-wrapper {
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .logo-slide-item {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 10px {{ section.settings.logo_spacing }}px;
+  }
+
+  .logo-slide-item img {
+    max-width: 100%;
+    width: auto;
+    height: {{ section.settings.logo_height }}px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+    opacity: 0.85;
+  }
+
+  {% if section.settings.enable_hover %}
+    .logo-slide-item img:hover {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  {% endif %}
+
+  {% if section.settings.grayscale %}
+    .logo-slide-item img {
+      filter: grayscale(100%);
+    }
+
+    .logo-slide-item img:hover {
+      filter: grayscale(0%);
+    }
+  {% endif %}
+.logo-slider-wrapper {
+  position: relative;
+}
+
+.custom-slick-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+  border: none;
+
+  background: #ffffff;
+  color: #111111;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+
+  transition: all 0.3s ease;
+}
+
+.custom-slick-arrow:hover {
+  transform: translateY(-50%) scale(1.08);
+  background: #111111;
+  color: #ffffff;
+}
+
+.custom-prev {
+  left: -20px;
+}
+
+.custom-next {
+  right: -20px;
+}
+
+.custom-slick-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+ul.slick-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+ul.slick-dots li.slick-active {
+    border:1px solid #000;
+    padding:2px;
+    border-radius:50px;
+    height:10px;
+    width:10px;
+    display:flex;
+}
+ul.slick-dots li button {
+    display: none;
+}
+  @media screen and (max-width: 768px) {
+      .custom-slick-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .custom-prev {
+    left: -10px;
+  }
+
+  .custom-next {
+    right: -10px;
+  }
+    .logo-slide-item img {
+      height: {{ section.settings.logo_height_mobile }}px;
+    }
+  }
+</style>
+
+<div class="logo-slider-section">
+  <div class="page-width">
+    <div class="logo-slider-wrapper js-logo-slider-{{ section.id }}">
+      {% for block in section.blocks %}
+        <div class="logo-slide-item" {{ block.shopify_attributes }}>
+          {% if block.settings.link != blank %}
+            <a href="{{ block.settings.link }}">
+          {% endif %}
+
+          {% if block.settings.logo != blank %}
+            <img
+              src="{{ block.settings.logo | image_url: width: 500 }}"
+              alt="{{ block.settings.alt_text | escape }}"
+              loading="lazy"
+            >
+          {% endif %}
+
+          {% if block.settings.link != blank %}
+            </a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    $('.js-logo-slider-{{ section.id }}').slick({
+      slidesToShow: {{ section.settings.desktop_show }},
+      slidesToScroll: 1,
+      autoplay: {{ section.settings.autoplay }},
+      autoplaySpeed: {{ section.settings.autoplay_speed }},
+      infinite: true,
+      speed: 600,
+      pauseOnHover: true,
+      dots: {{ section.settings.show_dots }},
+
+      arrows: true,
+
+      prevArrow: `
+        <button class="custom-slick-arrow custom-prev" aria-label="Previous">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      `,
+
+      nextArrow: `
+        <button class="custom-slick-arrow custom-next" aria-label="Next">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      `,
+
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: {{ section.settings.tablet_show }}
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: {{ section.settings.mobile_show }}
+          }
+        }
+      ]
+    });
+
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Logo Slider",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Desktop Logo Height",
+      "min": 30,
+      "max": 200,
+      "step": 5,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "logo_height_mobile",
+      "label": "Mobile Logo Height",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "logo_spacing",
+      "label": "Logo Spacing",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed",
+      "min": 1000,
+      "max": 5000,
+      "step": 500,
+      "default": 3000
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Arrows",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show Dots",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover",
+      "label": "Enable Hover Zoom",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "grayscale",
+      "label": "Enable Grayscale Effect",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "desktop_show",
+      "label": "Desktop Logos Per Row",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "tablet_show",
+      "label": "Tablet Logos Per Row",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "mobile_show",
+      "label": "Mobile Logos Per Row",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Logo Link"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "default": "Brand Logo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Logo Slider",
+      "blocks": [
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

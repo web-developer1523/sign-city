@@ -1,0 +1,330 @@
+<div class="ps-wrapper">
+  <div class="ps-box">
+    <input
+      type="search"
+      class="ps-input"
+      placeholder="Search"
+      autocomplete="off"
+    />
+
+    <button type="button" class="ps-clear">×</button>
+
+    <button class="ps-icon"> 
+        {{ 'icon-search.svg' | inline_asset_content }}
+      </button>
+  </div>
+
+  <div class="ps-results hidden">
+    <div class="ps-grid">
+
+      <!-- LEFT -->
+      <div class="ps-left">
+        <p class="ps-heading">SUGGESTIONS</p>
+        <ul class="ps-suggestions"></ul>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="ps-right">
+        <p class="ps-heading">PRODUCTS</p>
+        <ul class="ps-products"></ul>
+      </div>
+
+    </div>
+
+    <div class="ps-footer">
+      <a class="ps-search-all"></a>
+    </div>
+  </div>
+</div>
+<style>
+    .ps-clear {
+  display: none; /* hidden by default */
+}
+
+.ps-wrapper.has-text .ps-clear {
+  display: block;
+}
+
+.ps-wrapper.has-text .ps-icon {
+  display: none;
+}
+/* ===== WRAPPER ===== */
+.ps-wrapper {
+  position: relative;
+  max-width: 760px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== SEARCH BAR ===== */
+.ps-box {
+  display: flex;
+  align-items: center;
+  border: 2px solid #075a90!important;
+  border-radius: 40px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.ps-input {
+  flex: 1;
+  padding: 16px 18px;
+  font-size: 16px;
+  border: none;
+  outline: none;
+}
+
+.ps-clear {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f3f5;
+  cursor: pointer;
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.ps-icon {
+  width: 60px;
+  height: 100%;
+  background: #0b2c5f;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* ===== DROPDOWN ===== */
+.ps-results {
+    position: absolute;
+    width: 100%;
+    background: #fff;
+    margin-top: 10px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    z-index: 999;
+    min-width: 600px;
+    right: 0;
+}
+
+/* ===== GRID ===== */
+.ps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ===== LEFT + RIGHT ===== */
+.ps-left,
+.ps-right {
+  padding: 20px;
+}
+
+/* Divider */
+.ps-left {
+  border-right: 1px solid #eee;
+}
+
+/* ===== HEADINGS ===== */
+.ps-heading {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #8a8f98;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+/* ===== SUGGESTIONS ===== */
+.ps-suggestions li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #1f2a37;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect like screenshot */
+.ps-suggestions li:hover {
+  background: #f3f5f7;
+}
+
+/* Highlight typed text */
+.ps-suggestions strong {
+  font-weight: 600;
+}
+
+/* ===== PRODUCTS ===== */
+.ps-products li {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.ps-products li:last-child {
+  border-bottom: none;
+}
+
+.ps-products img {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Product text */
+.ps-products div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ps-products div p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #075a90 !important;
+}
+.ps-products div p:hover {
+  color: #053a5c !important;
+}
+/* Price */
+.ps-products span {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* ===== FOOTER ===== */
+.ps-footer {
+  border-top: 1px solid #eee;
+  padding: 14px 18px;
+  background: #fafafa;
+}
+
+.ps-search-all {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  text-decoration: none;
+  color: #1f2a37;
+}
+
+.ps-search-all::after {
+  content: "→";
+  font-size: 18px;
+}
+
+/* ===== HIDDEN ===== */
+.hidden {
+  display: none;
+}
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+  document.querySelectorAll(".ps-wrapper").forEach(wrapper => {
+
+    const input = wrapper.querySelector(".ps-input");
+    const resultsBox = wrapper.querySelector(".ps-results");
+    const suggestionsList = wrapper.querySelector(".ps-suggestions");
+    const productsList = wrapper.querySelector(".ps-products");
+    const searchAll = wrapper.querySelector(".ps-search-all");
+    const clearBtn = wrapper.querySelector(".ps-clear");
+
+    let timer;
+
+    input.addEventListener("input", function () {
+    const query = input.value.trim();
+
+    // ✅ toggle icons
+    if (query.length > 0) {
+        wrapper.classList.add("has-text");
+    } else {
+        wrapper.classList.remove("has-text");
+    }
+
+    clearTimeout(timer);
+
+    if (query.length < 2) {
+        resultsBox.classList.add("hidden");
+        return;
+    }
+
+    // debounce
+    timer = setTimeout(() => {
+
+        fetch(`/search/suggest.json?q=${query}&resources[type]=product,collection,page,query&resources[limit]=4`)
+        .then(res => res.json())
+        .then(data => {
+
+            resultsBox.classList.remove("hidden");
+
+            suggestionsList.innerHTML = "";
+            productsList.innerHTML = "";
+
+            const results = data.resources.results;
+
+            // Suggestions
+            [...results.queries, ...results.collections, ...results.pages].forEach(item => {
+            const li = document.createElement("li");
+
+            const regex = new RegExp(`(${query})`, "gi");
+            const text = (item.text || item.title).replace(regex, "<strong>$1</strong>");
+
+            li.innerHTML = text;
+
+            li.onclick = () => window.location.href = item.url || `/search?q=${item.text}`;
+
+            suggestionsList.appendChild(li);
+            });
+
+            // Products
+            results.products.forEach(product => {
+            const li = document.createElement("li");
+
+            li.innerHTML = `
+                <img src="${product.featured_image?.url || ''}" />
+                <div>
+                <p>${product.title}</p>
+                <span>${product.price}</span>
+                </div>
+            `;
+
+            li.onclick = () => window.location.href = product.url;
+
+            productsList.appendChild(li);
+            });
+
+            // Footer
+            searchAll.textContent = `Search for "${query}"`;
+            searchAll.href = `/search?q=${query}`;
+
+        });
+
+    }, 250);
+    });
+
+clearBtn.addEventListener("click", () => {
+  input.value = "";
+  wrapper.classList.remove("has-text"); // 🔥 important
+  resultsBox.classList.add("hidden");
+  input.focus();
+});
+
+    document.addEventListener("click", (e) => {
+      if (!wrapper.contains(e.target)) {
+        resultsBox.classList.add("hidden");
+      }
+    });
+
+  });
+
+});
+</script>

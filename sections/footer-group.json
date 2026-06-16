@@ -320,6 +320,7 @@
       "disabled": true,
       "name": "t:names.multicolumn",
       "settings": {
+        "custom_class": "",
         "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -632,7 +633,7 @@
                     "font": "heading",
                     "unit": "pixel",
                     "percent_width": 100,
-                    "pixel_height": 48,
+                    "pixel_height": 152,
                     "custom_mobile_size": false,
                     "unit_mobile": "percent",
                     "percent_width_mobile": 100,
@@ -648,7 +649,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>We make things that work better and last longer. Our products solve real problems with clean design and honest materials.</p>",
+                    "text": "<p>Phone Number: <a href=\"tel:+61 8 9791 3824\" title=\"tel:+61 8 9791 3824\">+61 89791 3824</a><br/><br/>Address: Unit 4, 7 Hennessy Rd, Bunbury, WA 6230, Australian Owned</p>",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
@@ -789,7 +790,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Get exclusive deals and early access to new products.</p>",
+                    "text": "<p>Join for new products, bulk pricing and business offers</p>",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
@@ -879,6 +880,7 @@
       ],
       "name": "t:names.custom_section",
       "settings": {
+        "custom_class": "",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",

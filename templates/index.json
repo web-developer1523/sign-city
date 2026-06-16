@@ -16,14 +16,14 @@
           "type": "group",
           "name": "t:names.group",
           "settings": {
-            "custom-class": "",
+            "custom-class": "cst-custom-text-wrappers",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "center",
             "vertical_alignment": "center",
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "center",
-            "vertical_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-end",
             "gap": 16,
             "width": "fit-content",
             "custom_width": 70,
@@ -63,11 +63,11 @@
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "center",
                 "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
+                "horizontal_alignment_flex_direction_column": "center",
+                "vertical_alignment_flex_direction_column": "flex-end",
                 "gap": 12,
                 "width": "fill",
-                "custom_width": 100,
+                "custom_width": 50,
                 "width_mobile": "fill",
                 "custom_width_mobile": 100,
                 "height": "fit",
@@ -98,7 +98,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<h1>Elevate Your Brand</h1>",
+                    "text": "<h1>Custom Workwear & Uniforms for Australian Businesses</h1>",
                     "width": "100%",
                     "max_width": "narrow",
                     "alignment": "center",
@@ -135,8 +135,8 @@
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "center",
                 "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
+                "horizontal_alignment_flex_direction_column": "center",
+                "vertical_alignment_flex_direction_column": "flex-end",
                 "gap": 12,
                 "width": "fit-content",
                 "custom_width": 100,
@@ -170,7 +170,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Discover the artistry of customized apparel that speaks volumes about your professional identity.</p>",
+                    "text": "<p>Australian workwear, scrubs and corporate uniforms — decorated in-house with embroidery, heat transfer, vinyl and sublimation.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -196,11 +196,105 @@
               "block_order": [
                 "text_WbGw7w"
               ]
+            },
+            "group_XqJHj4": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "custom-class": "cst-all-btns-banner",
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "center",
+                "vertical_alignment_flex_direction_column": "flex-end",
+                "gap": 12,
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "button_pPkRGt": {
+                  "type": "button",
+                  "name": "t:names.button",
+                  "settings": {
+                    "label": "Shop Apparel",
+                    "link": "shopify://collections/all",
+                    "open_in_new_tab": false,
+                    "style_class": "button",
+                    "width": "fit-content",
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
+                  },
+                  "blocks": {}
+                },
+                "button_qB8YP8": {
+                  "type": "button",
+                  "name": "t:names.button",
+                  "settings": {
+                    "label": "Custom Branding",
+                    "link": "shopify://pages/custom-branding",
+                    "open_in_new_tab": false,
+                    "style_class": "button",
+                    "width": "fit-content",
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
+                  },
+                  "blocks": {}
+                },
+                "button_zE8PEL": {
+                  "type": "button",
+                  "name": "t:names.button",
+                  "settings": {
+                    "label": "Get a Quote",
+                    "link": "shopify://pages/contact",
+                    "open_in_new_tab": false,
+                    "style_class": "button",
+                    "width": "fit-content",
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "button_pPkRGt",
+                "button_qB8YP8",
+                "button_zE8PEL"
+              ]
             }
           },
           "block_order": [
             "group_9wtdTw",
-            "group_cchkdt"
+            "group_cchkdt",
+            "group_XqJHj4"
           ]
         }
       },
@@ -209,20 +303,21 @@
       ],
       "name": "t:names.hero",
       "settings": {
-        "custom_class": "",
+        "custom_class": "cst-home-banner cst-bnnr-home",
         "media_type_1": "image",
         "image_1": "shopify://shop_images/SC_2.png",
-        "bnr_btn_url": "shopify://collections/all",
+        "bnr_btn_url": "",
         "bnr_btn_class": "custom-btn",
-        "bnr_btn_name": "Shop All",
+        "bnr_btn_name": "",
         "media_type_2": "image",
-        "stack_media_on_mobile": false,
+        "stack_media_on_mobile": true,
         "custom_mobile_media": false,
         "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/S267ML_Talent_Black_01_R_47cqpLy.jpg",
         "media_type_2_mobile": "image",
         "link": "",
         "open_in_new_tab": false,
-        "content_direction": "column",
+        "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
@@ -231,7 +326,7 @@
         "vertical_alignment_flex_direction_column": "flex-end",
         "gap": 0,
         "section_width": "page-width",
-        "section_height": "large",
+        "section_height": "full-screen",
         "section_height_custom": 5,
         "color_scheme": "scheme-4",
         "toggle_overlay": true,
@@ -419,7 +514,7 @@
       },
       "name": "t:names.products_grid",
       "settings": {
-        "collection": "mens-casual-wear-example-products",
+        "collection": "feature-products",
         "product_list_class": "men_product_cst",
         "layout_type": "grid",
         "carousel_on_mobile": false,
@@ -441,6 +536,7 @@
     },
     "dual_banner_bmqFfz": {
       "type": "dual-banner",
+      "disabled": true,
       "name": "Dual Image Banner",
       "settings": {
         "left_image": "shopify://shop_images/CST043LS_Talent_Black_01.jpg",
@@ -453,6 +549,845 @@
         "right_text": "",
         "right_btn_link": "shopify://collections/all",
         "right_btn_text": "SHOP THE COLLECTION"
+      }
+    },
+    "logo_slider_wp4xV4": {
+      "type": "logo_slider",
+      "blocks": {
+        "logo_An8HYL": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/BCL-Logo-BG-25.jpg",
+            "link": "",
+            "alt_text": "Bi Co Lab"
+          }
+        },
+        "logo_BxpErr": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Biz_Collection_-_Stacked.jpg",
+            "link": "shopify://collections/biz-collection",
+            "alt_text": "Biz Collection"
+          }
+        },
+        "logo_UaamJE": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Biz_Corporates.jpg",
+            "link": "shopify://collections/biz-corporates",
+            "alt_text": "Biz  Corporates"
+          }
+        },
+        "logo_mkfwUi": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Fashion_Biz_-_Stacked_-_Blue.jpg",
+            "link": "",
+            "alt_text": "Brand Logo"
+          }
+        },
+        "logo_migcpR": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Biz_Care.jpg",
+            "link": "shopify://collections/biz-care",
+            "alt_text": "Biz Care Logo"
+          }
+        },
+        "logo_dWcJjD": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/GOODMATES-Logo-Primary-Black.jpg",
+            "link": "shopify://collections/goodmates",
+            "alt_text": "Goodmates logo"
+          }
+        },
+        "logo_TDX9wb": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Yes_Chef_-_Horizontal.jpg",
+            "link": "",
+            "alt_text": "Yes Chef Horizontal Logo"
+          }
+        },
+        "logo_VRzAmD": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Syzmik_-_On_Black.jpg",
+            "link": "shopify://collections/syzmik",
+            "alt_text": "Syzmik logo"
+          }
+        }
+      },
+      "block_order": [
+        "logo_An8HYL",
+        "logo_BxpErr",
+        "logo_UaamJE",
+        "logo_mkfwUi",
+        "logo_migcpR",
+        "logo_dWcJjD",
+        "logo_TDX9wb",
+        "logo_VRzAmD"
+      ],
+      "name": "Logo Slider",
+      "settings": {
+        "bg_color": "rgba(0,0,0,0)",
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "logo_height": 60,
+        "logo_height_mobile": 40,
+        "logo_spacing": 20,
+        "autoplay": true,
+        "autoplay_speed": 3000,
+        "show_arrows": true,
+        "show_dots": false,
+        "enable_hover": true,
+        "grayscale": false,
+        "desktop_show": 5,
+        "tablet_show": 3,
+        "mobile_show": 2
+      }
+    },
+    "section_XfWTGH": {
+      "type": "section",
+      "blocks": {
+        "group_wDDUzy": {
+          "type": "group",
+          "name": "t:names.column",
+          "settings": {
+            "custom-class": "",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 10,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_LmhR3Y": {
+              "type": "image",
+              "name": "t:names.image",
+              "settings": {
+                "image": "shopify://shop_images/BCL-Logo-BG-25.jpg",
+                "link": "",
+                "image_ratio": "adapt",
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_LmhR3Y"
+          ]
+        },
+        "group_qdXKT4": {
+          "type": "group",
+          "name": "t:names.column",
+          "settings": {
+            "custom-class": "",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 10,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_RKCtMJ": {
+              "type": "image",
+              "name": "t:names.image",
+              "settings": {
+                "image": "shopify://shop_images/Biz_Care.jpg",
+                "link": "shopify://collections/biz-care",
+                "image_ratio": "adapt",
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_RKCtMJ"
+          ]
+        },
+        "group_gi8n3F": {
+          "type": "group",
+          "name": "t:names.column",
+          "settings": {
+            "custom-class": "",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 10,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_dKNhtE": {
+              "type": "image",
+              "name": "t:names.image",
+              "settings": {
+                "image": "shopify://shop_images/Biz_Collection_-_Stacked.jpg",
+                "link": "shopify://collections/biz-collection",
+                "image_ratio": "adapt",
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_dKNhtE"
+          ]
+        }
+      },
+      "block_order": [
+        "group_wDDUzy",
+        "group_qdXKT4",
+        "group_gi8n3F"
+      ],
+      "disabled": true,
+      "name": "t:names.multicolumn",
+      "settings": {
+        "custom_class": "",
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "section_cnkWwN": {
+      "type": "section",
+      "blocks": {
+        "group_wHXz9a": {
+          "type": "group",
+          "name": "t:names.column",
+          "settings": {
+            "custom-class": "",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 10,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_fTWxmF": {
+              "type": "image",
+              "name": "t:names.image",
+              "settings": {
+                "image": "shopify://shop_images/Biz_Corporates.jpg",
+                "link": "shopify://collections/biz-corporates",
+                "image_ratio": "adapt",
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_fTWxmF"
+          ]
+        },
+        "group_WD4Riq": {
+          "type": "group",
+          "name": "t:names.column",
+          "settings": {
+            "custom-class": "",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 10,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_Jbrmaa": {
+              "type": "image",
+              "name": "t:names.image",
+              "settings": {
+                "image": "shopify://shop_images/Fashion_Biz_-_Stacked_-_Blue.jpg",
+                "link": "",
+                "image_ratio": "adapt",
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_Jbrmaa"
+          ]
+        },
+        "group_tmQdVy": {
+          "type": "group",
+          "name": "t:names.column",
+          "settings": {
+            "custom-class": "",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 10,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_wPFeRC": {
+              "type": "image",
+              "name": "t:names.image",
+              "settings": {
+                "image": "shopify://shop_images/GOODMATES-Logo-Primary-Black.jpg",
+                "link": "",
+                "image_ratio": "adapt",
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_wPFeRC"
+          ]
+        }
+      },
+      "block_order": [
+        "group_wHXz9a",
+        "group_WD4Riq",
+        "group_tmQdVy"
+      ],
+      "disabled": true,
+      "name": "t:names.multicolumn",
+      "settings": {
+        "custom_class": "",
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "section_aqDKrB": {
+      "type": "section",
+      "blocks": {
+        "group_medJVf": {
+          "type": "group",
+          "name": "t:names.column",
+          "settings": {
+            "custom-class": "",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 10,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_ncVPWH": {
+              "type": "image",
+              "name": "t:names.image",
+              "settings": {
+                "image": "shopify://shop_images/Yes_Chef_-_Horizontal.jpg",
+                "link": "",
+                "image_ratio": "adapt",
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_ncVPWH"
+          ]
+        },
+        "group_ECxBDj": {
+          "type": "group",
+          "name": "t:names.column",
+          "settings": {
+            "custom-class": "",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 10,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_hm9jD4": {
+              "type": "image",
+              "name": "t:names.image",
+              "settings": {
+                "image": "shopify://shop_images/Syzmik_-_On_Black.jpg",
+                "link": "shopify://collections/syzmik",
+                "image_ratio": "adapt",
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_hm9jD4"
+          ]
+        },
+        "group_dLCqYF": {
+          "type": "group",
+          "name": "t:names.column",
+          "disabled": true,
+          "settings": {
+            "custom-class": "",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 10,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_Eq3aaB": {
+              "type": "image",
+              "name": "t:names.image",
+              "settings": {
+                "image": "shopify://shop_images/GOODMATES-Logo-Primary-Black.jpg",
+                "link": "",
+                "image_ratio": "adapt",
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_Eq3aaB"
+          ]
+        }
+      },
+      "block_order": [
+        "group_medJVf",
+        "group_ECxBDj",
+        "group_dLCqYF"
+      ],
+      "disabled": true,
+      "name": "t:names.multicolumn",
+      "settings": {
+        "custom_class": "",
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 48,
+        "padding-block-end": 48
       }
     },
     "collection_list_Gyzd9V": {
@@ -493,7 +1428,7 @@
             "link": "",
             "open_in_new_tab": false,
             "placeholder": "",
-            "padding-block-start": 50,
+            "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
@@ -503,7 +1438,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<h3>Shop by collection</h3>",
+                "text": "<h3>Shop by Brand</h3>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -600,15 +1535,17 @@
       ],
       "name": "t:names.collections_grid",
       "settings": {
+        "custom_class": "",
         "collection_list": [
-          "biz-corporates",
           "biz-collection",
+          "biz-corporates",
+          "syzmik",
           "biz-care",
-          "syzmik"
+          "goodmates"
         ],
         "layout_type": "grid",
         "carousel_on_mobile": true,
-        "columns": 4,
+        "columns": 5,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
         "columns_gap": 8,
@@ -753,7 +1690,7 @@
               "type": "button",
               "settings": {
                 "label": "Shop now",
-                "link": "shopify://collections/all",
+                "link": "shopify://collections/biz-care",
                 "open_in_new_tab": false,
                 "style_class": "button",
                 "width": "fit-content",
@@ -866,7 +1803,7 @@
               "type": "button",
               "settings": {
                 "label": "Shop now",
-                "link": "shopify://collections/all",
+                "link": "shopify://collections/biz-corporates",
                 "open_in_new_tab": true,
                 "style_class": "button",
                 "width": "fit-content",
@@ -895,6 +1832,103 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 0
+      }
+    },
+    "logo_slider_dfPixa": {
+      "type": "logo_slider",
+      "blocks": {
+        "logo_6xbeML": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/BCL-Logo-BG-25.jpg",
+            "link": "",
+            "alt_text": ""
+          }
+        },
+        "logo_cx7wJC": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Biz_Collection_-_Stacked.jpg",
+            "link": "shopify://collections/biz-collection",
+            "alt_text": ""
+          }
+        },
+        "logo_YWwyLG": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Biz_Corporates.jpg",
+            "link": "shopify://collections/biz-corporates",
+            "alt_text": ""
+          }
+        },
+        "logo_qTdTYN": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Fashion_Biz_-_Stacked_-_Blue.jpg",
+            "link": "",
+            "alt_text": "Brand Logo"
+          }
+        },
+        "logo_gF48gQ": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Biz_Care.jpg",
+            "link": "shopify://collections/biz-care",
+            "alt_text": ""
+          }
+        },
+        "logo_UXG7Gb": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/GOODMATES-Logo-Primary-Black.jpg",
+            "link": "shopify://collections/goodmates",
+            "alt_text": ""
+          }
+        },
+        "logo_GmN6wa": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Yes_Chef_-_Horizontal.jpg",
+            "link": "",
+            "alt_text": ""
+          }
+        },
+        "logo_34PtTV": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Syzmik_-_On_Black.jpg",
+            "link": "shopify://collections/syzmik",
+            "alt_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_6xbeML",
+        "logo_cx7wJC",
+        "logo_YWwyLG",
+        "logo_qTdTYN",
+        "logo_gF48gQ",
+        "logo_UXG7Gb",
+        "logo_GmN6wa",
+        "logo_34PtTV"
+      ],
+      "name": "Logo Slider",
+      "settings": {
+        "bg_color": "rgba(0,0,0,0)",
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "logo_height": 60,
+        "logo_height_mobile": 40,
+        "logo_spacing": 20,
+        "autoplay": true,
+        "autoplay_speed": 3000,
+        "show_arrows": true,
+        "show_dots": false,
+        "enable_hover": true,
+        "grayscale": false,
+        "desktop_show": 5,
+        "tablet_show": 3,
+        "mobile_show": 2
       }
     },
     "marquee_KN4PYb": {
@@ -929,6 +1963,7 @@
       "block_order": [
         "text_kFiJUi"
       ],
+      "disabled": true,
       "name": "t:names.marquee_section",
       "settings": {
         "movement_direction": "reverse",
@@ -943,11 +1978,16 @@
     "hero_p9CmMG",
     "product_list_3JcmPd",
     "dual_banner_bmqFfz",
+    "logo_slider_wp4xV4",
+    "section_XfWTGH",
+    "section_cnkWwN",
+    "section_aqDKrB",
     "collection_list_Gyzd9V",
     "build_bnr_aH99ej",
     "cst_card_sec_ijVdLJ",
     "media_with_content_xMM9EF",
     "media_with_content_nrnzPh",
+    "logo_slider_dfPixa",
     "marquee_KN4PYb"
   ]
 }

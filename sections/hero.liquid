@@ -535,12 +535,13 @@
       style="{% render 'layout-panel-style', settings: section.settings %}"
     >
       {% content_for 'blocks' %}
+      {%if section.settings.bnr_btn_url != blank %}
       <div class="bnr-btn-cst-custom">
-
- <a href="{{ section.settings.bnr_btn_url }}" class="{{ section.settings.bnr_btn_class }}">
-  {{ section.settings.bnr_btn_name }}
-</a>
-</div>
+        <a href="{{ section.settings.bnr_btn_url }}" class="{{ section.settings.bnr_btn_class }}">
+          {{ section.settings.bnr_btn_name }}
+        </a>
+      </div>
+      {%endif %}
     </div>
   </div>
 </div>

@@ -18,7 +18,7 @@
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 
 <div
-  class="
+  class="{{ section.settings.custom_class }}
     section
     section--{{ section.settings.section_width }}
     color-{{ section.settings.color_scheme }}
@@ -111,6 +111,11 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+     {
+      "type": "text",
+      "id": "custom_class",
+      "label": "custom class"
+    },
     {
       "type": "collection_list",
       "id": "collection_list",

@@ -6,6 +6,7 @@
   lang="{{ request.locale.iso_code }}"
 >
   <head>
+    <meta name="google-site-verification" content="vwDtfWsIz3nFAqrOhjvvD1VHG4bD2zt8vFWwDSU5X_E" />
     {%- if settings.favicon != blank -%}
       <link
         rel="icon"
@@ -24,7 +25,21 @@
       >
     {% endif %}
 
-    {%- render 'meta-tags' -%}
+    {% if request.path == '/policies/refund-policy' %}
+      <title>Shirt City Refund Policy for Uniforms and Workwear</title>
+      <meta name="description" content="Get details on the Shirt City refund policy today. Learn about our returns process for custom workwear, uniforms, and embroidery orders across Australia.">
+    {% elsif request.path == '/policies/privacy-policy' %}
+      <title>Shirt City | Privacy Policy and Customer Data Security</title>
+      <meta name="description" content="Access full details on the Shirt City privacy policy today. Learn how we secure your data when purchasing custom workwear and uniforms with nationwide delivery.">
+    {% elsif request.path == '/policies/shipping-policy' %}
+      <title>Delivery and Shipping Policy for Workwear | Shirt City</title>
+      <meta name="description" content="Review Shirt City's delivery and shipping policy for custom workwear, embroidery and printing services with Australia wide distribution and delivery information.">
+    {% elsif request.path == '/policies/terms-of-service' %}
+      <title>Terms of Service and Uniform Rules Customer Agreement</title>
+      <meta name="description" content="Read our terms of service to understand customer responsibilities, order conditions, payment requirements, shipping policies and website usage guidelines.">
+    {% else %}
+      {%- render 'meta-tags' -%}
+    {% endif %}
     {%- render 'stylesheets' -%}
     {%- render 'fonts' -%}
     {%- render 'scripts' -%}
@@ -38,9 +53,43 @@
     {{ content_for_header }}
     {{ 'custom.css' | asset_url | stylesheet_tag }}
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Shirt City",
+  "url": "https://shirtcity.com.au",
+  "email": "support@shirtcity.com.au",
+  "telephone": "+61 89791 3824",
+  "sameAs": []
+}
+</script>
+
+<!-- Local Business Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Shirt City",
+  "url": "https://shirtcity.com.au",
+  "telephone": "+61 89791 3824",
+  "email": "support@shirtcity.com.au",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Unit 4, 7 Hennessy Rd",
+    "addressLocality": "Bunbury",
+    "addressRegion": "WA",
+    "postalCode": "6230",
+    "addressCountry": "AU"
+  }
+}
+</script>
+
+
   </head>
 
-  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }} {{ template | replace: '.','-'}}{% if template == "product" %} {{ product.handle }}{% endif %}{% if template == "collection" %} {{ collection.handle }}{% endif %}">
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
     <div id="header-group">
       {% sections 'header-group' %}
@@ -134,5 +183,34 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
+    <style>
+.header__column--right dropdown-localization-component.dropdown-localization {
+    order: 2;
+}
+header-component#header-component .header__column--right  header-actions {
+    order: 3;
+}
+product-card .quick-add__button {
+    opacity: 1;
+}
+.menu-list__submenu-inner .mega-menu__list ul.list-unstyled {
+    padding: 10px;
+    background: #f6f6f6;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    {% comment %} height: 200px; {% endcomment %}
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.menu-list__submenu-inner .mega-menu__list {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+}
+.menu-list__submenu-inner .mega-menu__list li .mega-menu__link--parent span {
+    font-weight: 600;
+}
+    </style>
   </body>
 </html>
