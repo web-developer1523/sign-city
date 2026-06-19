@@ -1,0 +1,183 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — Specs Bar
+  File: sections/biz-colab-specs.liquid
+  Light bordered band of key specs. Each spec = one block.
+  Icons: upload a small image OR type an emoji/short text.
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-specs color-{{ section.settings.color_scheme }} gradient"
+  style="--bizcl-accent: {{ section.settings.accent_color }};"
+>
+  <div class="bizcl-container">
+    <div class="bizcl-specs__inner">
+      {%- for block in section.blocks -%}
+        <div class="bizcl-spec" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon_image != blank -%}
+            <span class="bizcl-spec__icon">
+              {{
+                block.settings.icon_image
+                | image_url: width: 80
+                | image_tag: loading: 'lazy', widths: '40, 80', alt: ''
+              }}
+            </span>
+          {%- elsif block.settings.icon_text != blank -%}
+            <span class="bizcl-spec__icon bizcl-spec__icon--text" aria-hidden="true">
+              {{- block.settings.icon_text -}}
+            </span>
+          {%- endif -%}
+          <div class="bizcl-spec__body">
+            {%- if block.settings.label != blank -%}
+              <p class="bizcl-spec__label">{{ block.settings.label }}</p>
+            {%- endif -%}
+            {%- if block.settings.value != blank -%}
+              <p class="bizcl-spec__val">{{ block.settings.value }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+section.section  {
+    display: block;
+}
+.bizcl-specs {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.bizcl-specs .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-specs__inner {
+  display: flex;
+  flex-wrap: wrap;
+}
+.bizcl-spec {
+  flex: 1;
+  min-width: 175px;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 1.6rem 1.4rem;
+}
+.bizcl-spec + .bizcl-spec {
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+}
+.bizcl-spec__icon {
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+.bizcl-spec__icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.bizcl-spec__icon--text { font-size: 1.3rem; }
+.bizcl-spec__body { min-width: 0; }
+.bizcl-spec__label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.15rem;
+}
+.bizcl-spec__val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Mobile: stack into rows with horizontal dividers instead of vertical */
+@media screen and (max-width: 749px) {
+  .bizcl-spec {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+  .bizcl-spec + .bizcl-spec {
+    border-left: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Biz Co.Lab Specs",
+  "tag": "section",
+  "class": "section bizcl-specs-main",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Spec item",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon image (optional)",
+          "info": "Small square image. Leave blank to use the text icon below."
+        },
+        {
+          "type": "text",
+          "id": "icon_text",
+          "label": "Text / emoji icon",
+          "info": "Used only if no icon image is set."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Label"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "Detail goes here"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab Specs",
+      "blocks": [
+        { "type": "spec", "settings": { "icon_text": "🎨", "label": "Decoration", "value": "Full dye sublimation — design printed into the fabric" } },
+        { "type": "spec", "settings": { "icon_text": "📦", "label": "Minimum Order", "value": "10 pieces per selected style" } },
+        { "type": "spec", "settings": { "icon_text": "⏱", "label": "Lead Time", "value": "Approx. 6 weeks from artwork approval" } },
+        { "type": "spec", "settings": { "icon_text": "📐", "label": "Sizing", "value": "Mens XS–7XL · Womens 6–26 · Kids 4–14" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,311 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — Brand Provenance
+  File: sections/biz-colab-provenance.liquid
+  Heading + intro + brand pills + info cards.
+  TWO block types:
+    • pill      — brand logo (image) OR text, optional highlight
+    • info_card — title + description
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-prov color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  style="--bizcl-accent: {{ section.settings.accent_color }};"
+>
+  <div class="bizcl-container">
+    {%- if section.settings.label != blank -%}
+      <p class="bizcl-eyebrow">{{ section.settings.label }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="bizcl-section-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="bizcl-section-intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    {%- assign pills = section.blocks | where: 'type', 'pill' -%}
+    {%- assign cards = section.blocks | where: 'type', 'info_card' -%}
+
+    {%- if pills.size > 0 -%}
+      <div class="bizcl-prov__strip">
+        {%- if section.settings.strip_label != blank -%}
+          <p class="bizcl-prov__strip-label">{{ section.settings.strip_label }}</p>
+        {%- endif -%}
+        <div class="bizcl-prov__pills">
+          {%- for block in pills -%}
+            <span
+              class="bizcl-prov__pill{% if block.settings.highlight %} bizcl-prov__pill--active{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.logo != blank -%}
+                {{
+                  block.settings.logo
+                  | image_url: width: 220
+                  | image_tag: loading: 'lazy', widths: '110, 220', alt: block.settings.text
+                }}
+              {%- else -%}
+                {{ block.settings.text }}
+              {%- endif -%}
+            </span>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if cards.size > 0 -%}
+      <div class="bizcl-prov__cards">
+        {%- for block in cards -%}
+          <div class="bizcl-prov__card" {{ block.shopify_attributes }}>
+            {%- if block.settings.title != blank -%}
+              <p class="bizcl-prov__card-title">{{ block.settings.title }}</p>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+              <p class="bizcl-prov__card-desc">{{ block.settings.description }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+.bizcl-prov .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-prov .bizcl-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.6rem;
+}
+.bizcl-prov__strip {
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  padding: 2.25rem 0;
+  margin-top: 2.75rem;
+}
+.bizcl-prov__strip-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  text-align: center;
+  margin: 0 0 1.4rem;
+}
+.bizcl-prov__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+.bizcl-prov__pill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(128, 128, 128, 0.1);
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  border-radius: 40px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+.bizcl-prov__pill img {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+}
+.bizcl-prov__pill--active {
+  background: var(--bizcl-accent);
+  border-color: var(--bizcl-accent);
+  color: #fff;
+  opacity: 1;
+}
+.bizcl-prov__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-top: 3rem;
+}
+.bizcl-prov__card {
+  padding: 1.5rem;
+  background: rgba(128, 128, 128, 0.06);
+  border: 1px solid rgba(128, 128, 128, 0.16);
+  border-radius: 8px;
+}
+.bizcl-prov__card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.5rem;
+}
+.bizcl-prov__card-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.8;
+  margin: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .bizcl-prov__cards { grid-template-columns: 1fr; }
+}
+{% endstylesheet %}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab Provenance",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow label",
+      "default": "Brand Provenance"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Part of the Fashion Biz Family"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>Biz Co.Lab is a custom sublimation range created by Fashion Biz — one of Australia's leading workwear and uniform manufacturers. Shirt City is a proud authorised stockist and decorator of all Fashion Biz brands.</p>"
+    },
+    {
+      "type": "text",
+      "id": "strip_label",
+      "label": "Brand strip label",
+      "default": "The Fashion Biz family of brands — all available at Shirt City"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pill",
+      "name": "Brand pill",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Brand logo (optional)",
+          "info": "Leave blank to use the text below."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Brand name",
+          "default": "Brand"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight (active brand)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "info_card",
+      "name": "Info card",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Card title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab Provenance",
+      "blocks": [
+        { "type": "pill", "settings": { "text": "Biz Collection" } },
+        { "type": "pill", "settings": { "text": "Biz Corporates" } },
+        { "type": "pill", "settings": { "text": "Biz Care" } },
+        { "type": "pill", "settings": { "text": "Syzmik" } },
+        { "type": "pill", "settings": { "text": "Biz Co.Lab ✦", "highlight": true } },
+        { "type": "info_card", "settings": { "title": "Quality Assurance", "description": "Fashion Biz garments are subject to rigorous quality testing. Biz Co.Lab maintains the same quality standards as the rest of the range." } },
+        { "type": "info_card", "settings": { "title": "Sizing Consistency", "description": "Co.Lab garment sizing matches existing Fashion Biz styles — Action Polo, Balance Polo, Renegade Singlet — so you can order with confidence." } },
+        { "type": "info_card", "settings": { "title": "Corporate Responsibility", "description": "Fashion Biz operates a transparency-focused supply chain with a published Modern Slavery Statement and active sustainability programs." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

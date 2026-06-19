@@ -1,0 +1,252 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — Pricing
+  File: sections/biz-colab-pricing.liquid
+  Heading + intro + price cards + disclaimer callout.
+  Each price = one block.
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-pricing color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  style="--bizcl-accent: {{ section.settings.accent_color }};"
+>
+  <div class="bizcl-container">
+    {%- if section.settings.label != blank -%}
+      <p class="bizcl-eyebrow">{{ section.settings.label }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="bizcl-section-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="bizcl-section-intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <div class="bizcl-pricing__grid">
+      {%- for block in section.blocks -%}
+        <div class="bizcl-price-card" {{ block.shopify_attributes }}>
+          {%- if block.settings.item != blank -%}
+            <p class="bizcl-price-card__item">{{ block.settings.item }}</p>
+          {%- endif -%}
+          {%- if block.settings.price != blank -%}
+            <p class="bizcl-price-card__price">{{ block.settings.price }}</p>
+          {%- endif -%}
+          {%- if block.settings.unit != blank -%}
+            <p class="bizcl-price-card__unit">{{ block.settings.unit }}</p>
+          {%- endif -%}
+          {%- if block.settings.note != blank -%}
+            <p class="bizcl-price-card__note">{{ block.settings.note }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.disclaimer != blank -%}
+      <div class="bizcl-pricing__disclaimer rte">{{ section.settings.disclaimer }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+.bizcl-prov {
+background: #000000;
+}
+
+.bizcl-prov  p {
+color: #fff;
+}
+
+.bizcl-prov  .bizcl-section-title {
+    color: #fff;
+}
+.bizcl-pricing .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-pricing {
+    background: #fbfbfb;
+}
+
+.bizcl-prov .bizcl-prov__pill {
+    color: #fff;
+}
+.bizcl-pricing .bizcl-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.6rem;
+}
+.bizcl-pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 14px;
+  margin-top: 2.25rem;
+}
+.bizcl-price-card {
+  background: rgb(var(--color-background, 255 255 255));
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 1.5rem 1.1rem;
+  text-align: center;
+}
+.bizcl-price-card__item {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.75rem;
+}
+.bizcl-price-card__price {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--bizcl-accent);
+  margin: 0;
+}
+.bizcl-price-card__unit {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin: 0.2rem 0 0;
+}
+.bizcl-price-card__note {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin: 0.5rem 0 0;
+  line-height: 1.4;
+}
+.bizcl-pricing__disclaimer {
+  margin-top: 1.4rem;
+  padding: 0.95rem 1.25rem;
+  /* background: rgba(29, 93, 164, 0.06);
+  border-left: 3px solid var(--bizcl-accent); */
+  border-radius: 0 5px 5px 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+.bizcl-pricing__disclaimer p { margin: 0; }
+.bizcl-pricing__disclaimer p + p { margin-top: 0.5rem; }
+
+@media screen and (max-width: 749px) {
+  .bizcl-pricing__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (max-width: 430px) {
+  .bizcl-pricing__grid { grid-template-columns: 1fr; }
+}
+{% endstylesheet %}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab Pricing",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow label",
+      "default": "Indicative Pricing"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Ballpark Figures to Get You Started"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>Worst-case estimates at 10-piece minimum, premium fabric (ex GST). Your actual quote may be lower — especially at 50+ or 100+ pieces or with Diamond Knit fabric.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "disclaimer",
+      "label": "Disclaimer callout",
+      "default": "<p><strong>Good to know:</strong> These are worst-case figures — based on the most expensive fabric at minimum order quantity. Larger quantities (50+, 100+) and entry-level Diamond Knit fabric will reduce the per-unit cost significantly. Names, numbers, custom labels and pre-production samples are available at additional cost. Contact us for an accurate itemised quote.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "price",
+      "name": "Price card",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "item", "label": "Item name", "default": "Item" },
+        { "type": "text", "id": "price", "label": "Price", "default": "$00" },
+        { "type": "text", "id": "unit", "label": "Unit line", "default": "ex GST · per piece" },
+        { "type": "text", "id": "note", "label": "Note", "default": "Min. 10 pieces" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab Pricing",
+      "blocks": [
+        { "type": "price", "settings": { "item": "Singlet", "price": "$58", "unit": "ex GST · per piece", "note": "Min. 10 pieces" } },
+        { "type": "price", "settings": { "item": "S/S Tee", "price": "$60", "unit": "ex GST · per piece", "note": "Min. 10 pieces" } },
+        { "type": "price", "settings": { "item": "S/S Polo", "price": "$69", "unit": "ex GST · per piece", "note": "Min. 10 pieces" } },
+        { "type": "price", "settings": { "item": "L/S Polo", "price": "$75", "unit": "ex GST · per piece", "note": "Min. 10 pieces" } },
+        { "type": "price", "settings": { "item": "Hoodie", "price": "$130", "unit": "ex GST · per piece", "note": "Min. 10 pieces" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

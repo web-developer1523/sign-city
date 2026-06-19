@@ -1,0 +1,254 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — How It Works (Process Steps)
+  File: sections/biz-colab-process.liquid
+  Heading + intro + numbered steps with dividers.
+  Each step = one block. Number auto-fills; can be overridden.
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-process color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  id="{{ section.settings.anchor_id | default: 'how-it-works' | handle }}"
+  style="--bizcl-accent: {{ section.settings.accent_color }}; --bizcl-steps: {{ section.blocks.size | at_most: 4 }};"
+>
+  <div class="bizcl-container">
+    {%- if section.settings.label != blank -%}
+      <p class="bizcl-eyebrow">{{ section.settings.label }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="bizcl-section-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="bizcl-section-intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <div class="bizcl-process__steps">
+      {%- for block in section.blocks -%}
+        <div class="bizcl-process__step" {{ block.shopify_attributes }}>
+          <div class="bizcl-process__num">
+            {%- if block.settings.number != blank -%}
+              {{ block.settings.number }}
+            {%- else -%}
+              {{ forloop.index | prepend: '0' | slice: -2, 2 }}
+            {%- endif -%}
+          </div>
+          {%- if block.settings.title != blank -%}
+            <p class="bizcl-process__title">{{ block.settings.title }}</p>
+          {%- endif -%}
+          {%- if block.settings.description != blank -%}
+            <p class="bizcl-process__desc">{{ block.settings.description }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.bizcl-process  h2.bizcl-section-title {
+color: #fff;
+}
+
+.bizcl-process p.bizcl-process__desc {
+color: #ffffffc9;
+opacity: 1;
+font-size: 13px;
+}
+.bizcl-process .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-process .bizcl-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.6rem;
+}
+.bizcl-process__steps {
+  display: grid;
+  grid-template-columns: repeat(var(--bizcl-steps, 4), 1fr);
+  gap: 0;
+  margin-top: 2.5rem;
+}
+.bizcl-process__step {
+  position: relative;
+  padding: 1.75rem 1.6rem;
+}
+.bizcl-process__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 55%;
+  background: rgba(128, 128, 128, 0.28);
+}
+.bizcl-process__num {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  color: var(--bizcl-accent);
+  opacity: 0.3;
+}
+.bizcl-process__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+  color: #fff;
+}
+.bizcl-process__desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.8;
+  margin: 0;
+}
+
+@media screen and (max-width: 989px) {
+  .bizcl-process__steps { grid-template-columns: repeat(2, 1fr); }
+  .bizcl-process__step:nth-child(2)::after,
+  .bizcl-process__step:nth-child(4)::after { display: none; }
+}
+@media screen and (max-width: 540px) {
+  .bizcl-process__steps { grid-template-columns: 1fr; }
+  .bizcl-process__step::after { display: none !important; }
+  .bizcl-process__step {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  }
+  .bizcl-process__step:last-child { border-bottom: none; }
+}
+{% endstylesheet %}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab Process",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "Used for in-page links (e.g. the hero 'How It Works' button links to #how-it-works).",
+      "default": "how-it-works"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow label",
+      "default": "The Process"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "From Brief to Delivered"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>Here's exactly what happens after you get in touch with Shirt City.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Step number (optional)",
+          "info": "Leave blank to auto-number (01, 02, 03…)."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title",
+          "default": "Step title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Step description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab Process",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Get a Quote", "description": "Tell us the style, fabric, quantities, sizes (Mens/Womens/Kids), and share your artwork — even a rough sketch helps. We'll also need your Pantone or CMYK colour codes for accurate colour matching." } },
+        { "type": "step", "settings": { "title": "Artwork & Mockup", "description": "Once you approve the quote, we produce digital mockups for your review and sign-off. No production starts until you're happy with how it looks. We can create an EPS artwork file if you don't have one (fee applies)." } },
+        { "type": "step", "settings": { "title": "Into Production", "description": "Garments are custom made once artwork is approved. Lead time is approximately 6 weeks — this is the fastest turnaround available; no rush option exists for Biz Co.Lab orders." } },
+        { "type": "step", "settings": { "title": "Delivered", "description": "Your finished garments arrive ready to wear. We'll send you a measuring guide before production so sizing is right first time. Names, numbers and custom labels are added during production — not after." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -220,6 +220,7 @@
                 {% else %}
                   {{ rendered_filters }}
                 {% endif %}
+                {% render 'custom-tag-filters' %}
               </div>
 
               {% if block_settings.filter_style == 'horizontal' %}
@@ -458,6 +459,7 @@
                   {% endcase %}
                 {%- endfor -%}
               </div>
+              
             {% endif %}
 
             {% if block_settings.enable_sorting %}
@@ -1309,7 +1311,39 @@
     position: absolute;
   }
 {% endstylesheet %}
+{% comment %} <script>
+document.addEventListener('DOMContentLoaded', function() {
+  const showMoreBtn = document.querySelector('.show-more__label');
 
+  if (showMoreBtn) {
+    showMoreBtn.click();
+  }
+  const allowedFilters = [
+    'tag_tops',
+    'tag_bottoms',
+    'tag_outerwear',
+    'tag_accessories'
+  ];
+
+  document.querySelectorAll('.facets__inputs-list-item').forEach(item => {
+    const label = item.querySelector('.checkbox__label-text');
+
+    if (!label) return;
+
+    const text = label.textContent.trim();
+
+    if (!allowedFilters.includes(text)) {
+      item.style.display = 'none';
+    }
+  });
+  document.querySelectorAll('.checkbox__label-text').forEach(label => {
+    label.textContent = label.textContent.replace(/^tag_/i, '');
+  });
+});
+</script> {% endcomment %}
+
+
+  
 {% schema %}
 {
   "name": "t:names.filters",

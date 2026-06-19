@@ -1,0 +1,243 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — FAQ
+  File: sections/biz-colab-faq.liquid
+  Heading + native <details> accordion. Each Q&A = one block.
+  Optional FAQPage JSON-LD for SEO rich results.
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-faq color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  style="--bizcl-accent: {{ section.settings.accent_color }};"
+>
+  <div class="bizcl-container bizcl-container--narrow">
+    {%- if section.settings.label != blank -%}
+      <p class="bizcl-eyebrow">{{ section.settings.label }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="bizcl-section-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="bizcl-faq__list">
+        {%- for block in section.blocks -%}
+          <details class="bizcl-faq__item" {{ block.shopify_attributes }}>
+            <summary class="bizcl-faq__q">
+              <span>{{ block.settings.question }}</span>
+              <span class="bizcl-faq__icon" aria-hidden="true">
+                <svg viewBox="0 0 12 12" focusable="false">
+                  <line x1="6" y1="2" x2="6" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="bizcl-faq__a rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- comment -%} ── SEO: FAQPage structured data ── {%- endcomment -%}
+{%- if section.settings.enable_schema and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | strip_html | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ block.settings.answer | strip_html | strip_newlines | json }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+.bizcl-faq .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-faq .bizcl-container--narrow { max-width: 760px; }
+.bizcl-faq .bizcl-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.6rem;
+}
+.bizcl-faq__list { margin-top: 2.25rem; }
+.bizcl-faq__item { border-bottom: 1px solid rgba(128, 128, 128, 0.25); }
+.bizcl-faq__item:first-child { border-top: 1px solid rgba(128, 128, 128, 0.25); }
+.bizcl-faq__q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 1.25rem 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.15s ease;
+}
+.bizcl-faq__q::-webkit-details-marker { display: none; }
+.bizcl-faq__item:hover .bizcl-faq__q { color: var(--bizcl-accent); }
+.bizcl-faq__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bizcl-faq__icon svg {
+  width: 10px;
+  height: 10px;
+  transition: transform 0.25s ease;
+}
+.bizcl-faq__item[open] .bizcl-faq__icon svg { transform: rotate(45deg); }
+.bizcl-faq__a {
+  padding: 0 0 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+.bizcl-faq__a p { margin: 0 0 0.75rem; }
+.bizcl-faq__a p:last-child { margin-bottom: 0; }
+{% endstylesheet %}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab FAQ",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow label",
+      "default": "Common Questions"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "FAQ"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_schema",
+      "label": "Output FAQ structured data (SEO)",
+      "info": "Adds FAQPage JSON-LD for Google rich results. Use on only one FAQ section per page.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "limit": 30,
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Your question here?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Your answer here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab FAQ",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "What artwork do I need to provide?", "answer": "<p>An EPS vector file is ideal. If you don't have one, we can create the artwork file for an additional fee. You'll also need to supply your Pantone or CMYK colour codes so we can match your brand colours precisely.</p>" } },
+        { "type": "faq", "settings": { "question": "What is the minimum order?", "answer": "<p>Just 10 pieces per selected style. So if you want singlets and hoodies, that's 10 singlets and 10 hoodies — the minimum applies per style, not across your whole order.</p>" } },
+        { "type": "faq", "settings": { "question": "How long does production take?", "answer": "<p>Approximately 6 weeks from the time you sign off on the artwork. This is the fastest turnaround available — there is no rush or express option for Biz Co.Lab orders. Plan ahead if you have a fixed event or season date.</p>" } },
+        { "type": "faq", "settings": { "question": "Can I get a pre-production sample?", "answer": "<p>Yes, pre-production samples are available on request. Note that samples incur an additional cost and will add time to the overall lead time — factor this in when planning your timeline.</p>" } },
+        { "type": "faq", "settings": { "question": "Can you add player names and numbers?", "answer": "<p>Yes. Names and numbers are included as part of the sublimation print. Supply a spreadsheet with each person's name, number, size, and gender category, and we'll take care of the rest.</p>" } },
+        { "type": "faq", "settings": { "question": "Are custom neck labels and pockets available?", "answer": "<p>Yes — custom neck labels, pockets on tees and polos, and other extra details are all possible. Just let us know when you request your quote and we'll include these in the pricing.</p>" } },
+        { "type": "faq", "settings": { "question": "What sizes are available?", "answer": "<p>Men's XS–7XL · Women's 6–26 · Kids 4–14. We'll send you a measuring guide before production to help everyone select the right size. Garment sizing aligns with existing Fashion Biz styles (Action Polo, Balance Polo, Renegade Singlet).</p>" } },
+        { "type": "faq", "settings": { "question": "Can I mix styles in one order?", "answer": "<p>Yes. The minimum of 10 pieces applies per style — so you could order 10 singlets, 10 tees, and 10 polos in the same order. Each style can also have different design variations.</p>" } },
+        { "type": "faq", "settings": { "question": "Is sublimation better than embroidery or screen printing?", "answer": "<p>It depends on the application. Sublimation excels when you want all-over, full-colour coverage with no surface texture — ideal for sportswear, activewear and branded event gear. Embroidery remains the better choice for corporate shirts and jackets where a premium, tactile finish is preferred. Shirt City offers both — we can advise which suits your brief.</p>" } },
+        { "type": "faq", "settings": { "question": "Who makes Biz Co.Lab?", "answer": "<p>Biz Co.Lab is a custom sublimation range from Fashion Biz — the parent brand behind Biz Collection, Biz Corporates, Biz Care, and Syzmik. Shirt City is an authorised Fashion Biz stockist and decorator based in Bunbury, Western Australia.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

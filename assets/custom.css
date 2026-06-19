@@ -15,7 +15,17 @@
     margin-bottom: 20px;
 }
 
-
+a.size-style.button:hover{
+    border: 1px solid #075a90;
+}
+.button[id^=BuyButtons-ProductSubmitButton-][type="submit"]:hover {
+border:1px solid #075a90;
+background:#fff;
+    color:#075a90;
+}
+.search-page-input:focus-visible{
+    border:none;
+}
 .pagination__link--current
 
  {
@@ -32,6 +42,9 @@ section#shopify-section-template--19020367298736__hero_qLHrtM h1 {
     font-size: 40px;
     color: #fff;
     font-weight: 700;
+}
+footer .custom-section-content a {
+  text-decoration: none !important;
 }
 
 

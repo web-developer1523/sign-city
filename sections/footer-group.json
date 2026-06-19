@@ -649,7 +649,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Phone Number: <a href=\"tel:+61 8 9791 3824\" title=\"tel:+61 8 9791 3824\">+61 89791 3824</a><br/><br/>Address: Unit 4, 7 Hennessy Rd, Bunbury, WA 6230, Australian Owned</p>",
+                    "text": "<p>Phone Number: <a href=\"tel:+61 8 9791 3824\" title=\"tel:+61 8 9791 3824\">+61 89791 3824</a><br/><br/>Address: Unit 4, 7 Hennessy Road,<br/>Bunbury WA 6230</p><p> Australian Owned</p>",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
@@ -878,6 +878,7 @@
         "group_Jmfad7",
         "group_U97DiE"
       ],
+      "custom_css": [],
       "name": "t:names.custom_section",
       "settings": {
         "custom_class": "",

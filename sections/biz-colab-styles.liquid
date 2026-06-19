@@ -1,0 +1,338 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — Garment Styles
+  File: sections/biz-colab-styles.liquid
+  Heading + intro + grid of style cards + footnote.
+  Each style = one block. Feature tags = comma-separated list
+  (split into pills). Optional per-card link.
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-styles color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  style="--bizcl-accent: {{ section.settings.accent_color }};"
+>
+  <div class="bizcl-container">
+    {%- if section.settings.label != blank -%}
+      <p class="bizcl-eyebrow">{{ section.settings.label }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="bizcl-section-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="bizcl-section-intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <div class="bizcl-styles__grid">
+      {%- for block in section.blocks -%}
+        {%- assign tag = 'div' -%}
+        {%- if block.settings.link != blank -%}{%- assign tag = 'a' -%}{%- endif -%}
+        <{{ tag }}
+          class="bizcl-style-card"
+          {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <div class="bizcl-style-card__img">
+            {%- if block.settings.image != blank -%}
+              {% comment %} {{
+                block.settings.image
+                | image_url: width: 600
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: '(min-width: 750px) 22vw, 50vw',
+                  widths: '250, 400, 600',
+                  alt: block.settings.name
+              }} {% endcomment %}
+                <img src="{{ block.settings.image | image_url }}"/>
+            {%- elsif block.settings.icon_text != blank -%}
+              <span class="bizcl-style-card__ph" aria-hidden="true">{{ block.settings.icon_text }}</span>
+            {%- endif -%}
+          </div>
+          <div class="bizcl-style-card__body">
+            {%- if block.settings.name != blank -%}
+              <p class="bizcl-style-card__name">{{ block.settings.name }}</p>
+            {%- endif -%}
+            {%- if block.settings.detail != blank -%}
+              <p class="bizcl-style-card__detail">{{ block.settings.detail }}</p>
+            {%- endif -%}
+
+            {%- if block.settings.features != blank -%}
+              <div class="bizcl-style-card__features">
+                {%- assign feature_list = block.settings.features | split: ',' -%}
+                {%- for feature in feature_list -%}
+                  {%- assign clean = feature | strip -%}
+                  {%- if clean != blank -%}
+                    <span class="bizcl-style-card__feature">{{ clean }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+            {%- if block.settings.price != blank -%}
+              <span class="bizcl-style-card__price">{{ block.settings.price }}</span>
+            {%- endif -%}
+          </div>
+        </{{ tag }}>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.footnote != blank -%}
+      <p class="bizcl-styles__footnote">{{ section.settings.footnote }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+.bizcl-styles {
+background: #fbfbfb;
+}
+.bizcl-styles  h2.bizcl-section-title {
+    max-width: 100%;
+}
+
+.bizcl-styles .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-styles .bizcl-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.6rem;
+}
+.bizcl-styles__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 16px;
+  margin-top: 2.5rem;
+}
+.bizcl-style-card {
+  display: block;
+  background: rgb(var(--color-background, 255 255 255));
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  color: inherit;
+}
+.bizcl-style-card:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+}
+.bizcl-style-card__img {
+  aspect-ratio: 1;
+  background: rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.bizcl-style-card__img img { width: 100%; height: 100%; object-fit: cover; }
+.bizcl-style-card__ph { font-size: 2.75rem; opacity: 0.3; }
+.bizcl-style-card__body { padding: 1rem 1.1rem; }
+.bizcl-style-card__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.25rem;
+}
+.bizcl-style-card__detail {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  opacity: 0.7;
+  margin: 0;
+}
+.bizcl-style-card__features {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.bizcl-style-card__feature {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 3px;
+  padding: 0.2rem 0.45rem;
+}
+.bizcl-style-card__price {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--bizcl-accent);
+  border: 1px solid var(--bizcl-accent);
+  border-radius: 3px;
+  padding: 0.2rem 0.5rem;
+}
+.bizcl-styles__footnote {
+  margin-top: 1.4rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+@media screen and (max-width: 749px) {
+  .bizcl-styles__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (max-width: 430px) {
+  .bizcl-styles__grid { grid-template-columns: 1fr; }
+}
+{% endstylesheet %}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab Styles",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow label",
+      "default": "Available Styles"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Five Styles. Endless Possibilities."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>Choose the garment style that suits your team or event. All five are fully custom sublimated to your artwork and colours.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "footnote",
+      "label": "Footnote",
+      "default": "* Prices shown are worst-case estimates based on 10-piece minimum at premium fabric pricing (ex GST). Larger orders and entry-level fabrics reduce per-unit cost. Contact us for an accurate quote."
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "style",
+      "name": "Style card",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Garment image"
+        },
+        {
+          "type": "text",
+          "id": "icon_text",
+          "label": "Placeholder icon (if no image)",
+          "default": "👕"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Style name",
+          "default": "Style name"
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "Detail line",
+          "default": "Style code: XXXX"
+        },
+        {
+          "type": "text",
+          "id": "features",
+          "label": "Feature tags",
+          "info": "Separate each tag with a comma.",
+          "default": "Eco Mesh, Diamond Knit, Stretch Pro"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price label",
+          "default": "From ~$58 ex GST"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab Styles",
+      "blocks": [
+        { "type": "style", "settings": { "icon_text": "👕", "name": "Singlet", "detail": "Style code: CLSG", "features": "Eco Mesh, Diamond Knit, Stretch Pro", "price": "From ~$58 ex GST" } },
+        { "type": "style", "settings": { "icon_text": "👕", "name": "Short Sleeve Tee", "detail": "Style code: CLTS", "features": "Set-In Sleeve, Raglan Sleeve, Eco Mesh, Diamond Knit, Stretch Pro", "price": "From ~$60 ex GST" } },
+        { "type": "style", "settings": { "icon_text": "👔", "name": "Short Sleeve Polo", "detail": "Style code: CLPR", "features": "Set-In Sleeve, Raglan Sleeve, 4 fabric options", "price": "From ~$69 ex GST" } },
+        { "type": "style", "settings": { "icon_text": "👔", "name": "Long Sleeve Polo", "detail": "Style code: CLPR", "features": "Set-In Sleeve, Raglan Sleeve, 4 fabric options", "price": "From ~$75 ex GST" } },
+        { "type": "style", "settings": { "icon_text": "🧥", "name": "Hoodie", "detail": "Fleece Flex fabric", "features": "Fleece Flex, Full coverage", "price": "From ~$130 ex GST" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

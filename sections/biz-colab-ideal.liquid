@@ -1,0 +1,251 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — Ideal For (Use Cases)
+  File: sections/biz-colab-ideal.liquid
+  Heading + intro + responsive grid of white use-case cards.
+  Each card = one block (icon + title + description).
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-ideal color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  style="--bizcl-accent: {{ section.settings.accent_color }};"
+>
+  <div class="bizcl-container">
+    {%- if section.settings.label != blank -%}
+      <p class="bizcl-eyebrow">{{ section.settings.label }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="bizcl-section-title color-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="bizcl-section-intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <div class="bizcl-ideal__grid">
+      {%- for block in section.blocks -%}
+        <div class="bizcl-ideal__card" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon_image != blank -%}
+            <span class="bizcl-ideal__icon">
+              {{
+                block.settings.icon_image
+                | image_url: width: 96
+                | image_tag: loading: 'lazy', widths: '48, 96', alt: ''
+              }}
+            </span>
+          {%- elsif block.settings.icon_text != blank -%}
+            <span class="bizcl-ideal__icon bizcl-ideal__icon--text" aria-hidden="true">
+              {{- block.settings.icon_text -}}
+            </span>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <p class="bizcl-ideal__title">{{ block.settings.title }}</p>
+          {%- endif -%}
+          {%- if block.settings.description != blank -%}
+            <p class="bizcl-ideal__desc">{{ block.settings.description }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+
+.bizcl-ideal .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-ideal .bizcl-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.6rem;
+}
+.bizcl-ideal__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(157px,1fr));
+    gap: 16px;
+    margin-top: 2.25rem;
+}
+.bizcl-ideal__card {
+  background: rgb(var(--color-background, 255 255 255));
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 1.6rem 1.25rem;
+  text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.bizcl-ideal__card:hover {
+  border-color: var(--bizcl-accent);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+.bizcl-ideal__icon {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  line-height: 1;
+}
+.bizcl-ideal__icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.bizcl-ideal__icon--text { font-size: 2rem; }
+.bizcl-ideal__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.4rem;
+}
+.bizcl-ideal__desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.8;
+  margin: 0;
+}
+.bizcl-section-title.color-title {
+    color: #000000;
+    max-width: 300PX;
+}
+.bizcl-ideal {
+    background: #fbfbfb!important;
+}
+
+@media screen and (max-width: 749px) {
+  .bizcl-ideal__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (max-width: 430px) {
+  .bizcl-ideal__grid { grid-template-columns: 1fr; }
+}
+{% endstylesheet %}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab Ideal For",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow label",
+      "default": "Perfect For"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Who Orders Biz Co.Lab?"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>Any group that wants to look distinct, unified, and professional — not like everyone else in a catalogue polo.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "use_case",
+      "name": "Use case card",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "icon_text",
+          "label": "Text / emoji icon",
+          "info": "Used only if no icon image is set."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab Ideal For",
+      "blocks": [
+        { "type": "use_case", "settings": { "icon_text": "⚽", "title": "Sports Teams", "description": "Footy, netball, soccer, basketball, triathlon — fully customised playing kit with names and numbers." } },
+        { "type": "use_case", "settings": { "icon_text": "🏊", "title": "Swim & Surf Clubs", "description": "UPF 50 fabrics, all-over prints, stretch options. Built for active outdoor use." } },
+        { "type": "use_case", "settings": { "icon_text": "🏢", "title": "Businesses", "description": "Corporate workwear with your brand baked into the fabric — no patches, no fading logos." } },
+        { "type": "use_case", "settings": { "icon_text": "🎉", "title": "Events & Festivals", "description": "Staff and volunteer uniforms that stand out in a crowd and photograph brilliantly." } },
+        { "type": "use_case", "settings": { "icon_text": "🏫", "title": "Schools & Clubs", "description": "House colours, carnivals, tour gear and club merchandise in sizes from Kids 4 up." } },
+        { "type": "use_case", "settings": { "icon_text": "🏃", "title": "Running & Fitness", "description": "Stretch Pro and Eco Mesh fabrics give the performance properties active people need." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

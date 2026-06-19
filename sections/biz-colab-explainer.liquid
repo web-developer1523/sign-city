@@ -1,0 +1,304 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — Explainer (What Is Dye Sublimation)
+  File: sections/biz-colab-explainer.liquid
+  Two-column image + text with a checklist. Each checklist
+  point = one block (richtext so you can bold the lead-in).
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-explainer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  style="--bizcl-accent: {{ section.settings.accent_color }};"
+>
+  <div class="bizcl-container">
+    <div class="bizcl-explainer__grid bizcl-explainer__grid--img-{{ section.settings.image_position }}">
+      <div class="bizcl-explainer__media">
+        <div class="bizcl-explainer__img-wrap">
+          {%- if section.settings.image != blank -%}
+            {% comment %} {{
+              section.settings.image
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'lazy',
+                sizes: '(min-width: 750px) 50vw, 100vw',
+                widths: '500, 750, 1000, 1200',
+                alt: section.settings.title
+            }} {% endcomment %}
+              <img src="{{ section.settings.image | image_url }}"/>
+          {%- else -%}
+            <div class="bizcl-explainer__img-ph" aria-hidden="true">Product / Process Photo</div>
+          {%- endif -%}
+          {%- if section.settings.image_tag_text != blank -%}
+            <span class="bizcl-explainer__tag">{{ section.settings.image_tag_text }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="bizcl-explainer__text">
+        {%- if section.settings.label != blank -%}
+          <p class="bizcl-eyebrow">{{ section.settings.label }}</p>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="bizcl-section-title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.intro != blank -%}
+          <div class="bizcl-section-intro rte">{{ section.settings.intro }}</div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="bizcl-explainer__points">
+            {%- for block in section.blocks -%}
+              <li class="bizcl-explainer__point" {{ block.shopify_attributes }}>
+                <span class="bizcl-explainer__check" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" focusable="false">
+                    <polyline points="2,6 5,9 10,3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="bizcl-explainer__point-text rte">{{ block.settings.text }}</div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.bizcl-explainer h2.bizcl-section-title {
+    max-width: 300px;
+}
+.bizcl-explainer .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-explainer .bizcl-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.6rem;
+}
+.bizcl-explainer__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+/* Image on the right: place text first visually */
+.bizcl-explainer__grid--img-right .bizcl-explainer__media { order: 2; }
+.bizcl-explainer__grid--img-right .bizcl-explainer__text { order: 1; }
+
+.bizcl-explainer__img-wrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: visible;
+  aspect-ratio: 3 / 3;
+}
+.bizcl-explainer__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.bizcl-explainer__img-ph {
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.25);
+  font-size: 0.95rem;
+}
+.bizcl-explainer__tag {
+  position: absolute;
+  bottom: -14px;
+  right: -14px;
+  background: var(--bizcl-accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.55rem 1rem;
+  border-radius: 5px;
+}
+.bizcl-explainer__points {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.bizcl-explainer__point {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+.bizcl-explainer__check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bizcl-accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.bizcl-explainer__check svg { width: 11px; height: 11px; }
+.bizcl-explainer__point-text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  opacity: 0.9;
+}
+.bizcl-explainer__point-text p { margin: 0; }
+
+@media screen and (max-width: 749px) {
+  .bizcl-explainer__grid { grid-template-columns: 1fr; gap: 36px; }
+  .bizcl-explainer__grid--img-right .bizcl-explainer__media { order: 1; }
+  .bizcl-explainer__grid--img-right .bizcl-explainer__text { order: 2; }
+  .bizcl-explainer__tag { right: 0; }
+}
+{% endstylesheet %}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab Explainer",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "image_tag_text",
+      "label": "Corner tag text",
+      "default": "Made to Your Design"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow label",
+      "default": "What Is Dye Sublimation?"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Ink Becomes the Fabric"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>Unlike embroidery or heat transfer vinyl, dye sublimation converts ink into gas under heat and pressure, bonding it permanently with polyester fibres at a molecular level. The result is vivid, all-over colour with no raised surface, no hand-feel, and no risk of peeling.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Checklist point",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Point text",
+          "info": "Bold the lead-in phrase for emphasis.",
+          "default": "<p><strong>Key benefit</strong> — supporting detail goes here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab Explainer",
+      "blocks": [
+        { "type": "point", "settings": { "text": "<p><strong>Edge-to-edge, all-over coverage</strong> — the whole garment is your canvas, not just a chest patch.</p>" } },
+        { "type": "point", "settings": { "text": "<p><strong>Unlimited colours at no extra cost</strong> — photographic gradients, patterns, and complex artwork all cost the same as a two-colour design.</p>" } },
+        { "type": "point", "settings": { "text": "<p><strong>No surface texture</strong> — the print is part of the fabric, so it feels just like unprinted cloth — soft, lightweight, breathable.</p>" } },
+        { "type": "point", "settings": { "text": "<p><strong>Works on polyester only</strong> — all Biz Co.Lab fabrics are high-quality performance polyester, chosen specifically for sublimation results.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

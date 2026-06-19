@@ -57,6 +57,836 @@
         "padding-block-end": 80
       }
     },
+    "biz_colab_hero_FpeyiL": {
+      "type": "biz-colab-hero",
+      "blocks": {
+        "badge_Ygf4in": {
+          "type": "badge",
+          "settings": {
+            "number": "10",
+            "label": "Min. pieces per style"
+          }
+        },
+        "badge_wCyVXq": {
+          "type": "badge",
+          "settings": {
+            "number": "6",
+            "label": "Week lead time"
+          }
+        }
+      },
+      "block_order": [
+        "badge_Ygf4in",
+        "badge_wCyVXq"
+      ],
+      "name": "Biz Co.Lab Hero",
+      "settings": {
+        "custom_class": "",
+        "background_image": "shopify://shop_images/Screenshot_2_fe027828-b620-4d0f-99f7-7e1763883652.png",
+        "overlay_opacity": 70,
+        "accent_color": "#1d5da4",
+        "color_scheme": "",
+        "eyebrow": "Shirt City × Fashion Biz",
+        "title": "Biz Co.Lab",
+        "subtitle": "Custom Dye Sublimation Clothing",
+        "description": "<p>Your design. Your colours. Printed into every fibre of the fabric. Biz Co.Lab is Fashion Biz's fully custom sublimated range — ideal for sports teams, clubs, events and businesses who demand garments that can't be found on any shelf.</p>",
+        "button_label": "Get a Quote",
+        "button_link": "",
+        "button_label_2": "How It Works",
+        "button_link_2": "",
+        "min_height": 540,
+        "padding_top": 80,
+        "padding_bottom": 64
+      }
+    },
+    "biz_colab_specs_XEwtyB": {
+      "type": "biz-colab-specs",
+      "blocks": {
+        "spec_cyUiWW": {
+          "type": "spec",
+          "settings": {
+            "icon_text": "🎨",
+            "label": "Decoration",
+            "value": "Full dye sublimation — design printed into the fabric"
+          }
+        },
+        "spec_htYahw": {
+          "type": "spec",
+          "settings": {
+            "icon_text": "📦",
+            "label": "Minimum Order",
+            "value": "10 pieces per selected style"
+          }
+        },
+        "spec_LgiJHE": {
+          "type": "spec",
+          "settings": {
+            "icon_text": "⏱",
+            "label": "Lead Time",
+            "value": "Approx. 6 weeks from artwork approval"
+          }
+        },
+        "spec_ktTWJ7": {
+          "type": "spec",
+          "settings": {
+            "icon_text": "📐",
+            "label": "Sizing",
+            "value": "Ladies Shirts: 6–26 · Ladies Jumpers: XS–3XL · Kids Shirts: 4–14 · Kids Jumpers: 4–16"
+          }
+        }
+      },
+      "block_order": [
+        "spec_cyUiWW",
+        "spec_htYahw",
+        "spec_LgiJHE",
+        "spec_ktTWJ7"
+      ],
+      "name": "Biz Co.Lab Specs",
+      "settings": {
+        "custom_class": "",
+        "accent_color": "#1d5da4",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "biz_colab_why_4e3RRK": {
+      "type": "biz-colab-why",
+      "blocks": {
+        "pillar_Anwg9L": {
+          "type": "pillar",
+          "settings": {
+            "image": "shopify://shop_images/Homepage_Assets_-_Why_Biz_CoLab_1_650331f3-65fc-4d46-8a75-09b3ff777fbf.jpg",
+            "icon_text": "✦",
+            "title": "Limitless Creativity",
+            "description": "No limits on colour, pattern or placement. Full all-over printing means your entire garment is the canvas — logos, gradients, photographic prints, team designs. If you can design it, we can make it."
+          }
+        },
+        "pillar_aqdbNb": {
+          "type": "pillar",
+          "settings": {
+            "image": "shopify://shop_images/Homepage_Assets_-_Why_Biz_CoLab_2_22243935-1f61-427f-be40-bf3684c78e06.jpg",
+            "icon_text": "◈",
+            "title": "Durable Quality",
+            "description": "Sublimation ink bonds permanently with the polyester fibres at a molecular level — it can't crack, peel or fade. Your garments look as sharp after 100 washes as they did on day one."
+          }
+        },
+        "pillar_wAFnJY": {
+          "type": "pillar",
+          "settings": {
+            "image": "shopify://shop_images/Homepage_Assets_-_Why_Biz_CoLab_3_f7db9e80-1605-4ac9-8b2d-f5476c0c2395.jpg",
+            "icon_text": "♻",
+            "title": "Eco-Friendly Process",
+            "description": "Dye sublimation is a waterless printing process with zero garment waste. Eco Mesh fabric is made from 100% recycled polyester. A high-performance choice that's easier on the planet."
+          }
+        }
+      },
+      "block_order": [
+        "pillar_Anwg9L",
+        "pillar_aqdbNb",
+        "pillar_wAFnJY"
+      ],
+      "name": "Biz Co.Lab Why",
+      "settings": {
+        "custom_class": "",
+        "accent_color": "#1d5da4",
+        "color_scheme": "",
+        "label": "Why Biz Co.Lab",
+        "title": "Three Reasons to Choose Sublimation",
+        "intro": "",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "biz_colab_ideal_VWVMXh": {
+      "type": "biz-colab-ideal",
+      "blocks": {
+        "use_case_8jGfTh": {
+          "type": "use_case",
+          "settings": {
+            "icon_text": "⚽",
+            "title": "Sports Teams",
+            "description": "Footy, netball, soccer, basketball, triathlon — fully customised playing kit with names and numbers."
+          }
+        },
+        "use_case_CMrpfg": {
+          "type": "use_case",
+          "settings": {
+            "icon_text": "🏊",
+            "title": "Swim & Surf Clubs",
+            "description": "UPF 50 fabrics, all-over prints, stretch options. Built for active outdoor use."
+          }
+        },
+        "use_case_EaR4JJ": {
+          "type": "use_case",
+          "settings": {
+            "icon_text": "🏢",
+            "title": "Businesses",
+            "description": "Corporate workwear with your brand baked into the fabric — no patches, no fading logos."
+          }
+        },
+        "use_case_exyTiJ": {
+          "type": "use_case",
+          "settings": {
+            "icon_text": "🎉",
+            "title": "Events & Festivals",
+            "description": "Staff and volunteer uniforms that stand out in a crowd and photograph brilliantly."
+          }
+        },
+        "use_case_Cc8jkz": {
+          "type": "use_case",
+          "settings": {
+            "icon_text": "🏫",
+            "title": "Schools & Clubs",
+            "description": "House colours, carnivals, tour gear and club merchandise in sizes from Kids 4 up."
+          }
+        },
+        "use_case_eTM3XD": {
+          "type": "use_case",
+          "settings": {
+            "icon_text": "🏃",
+            "title": "Running & Fitness",
+            "description": "Stretch Pro and Eco Mesh fabrics give the performance properties active people need."
+          }
+        }
+      },
+      "block_order": [
+        "use_case_8jGfTh",
+        "use_case_CMrpfg",
+        "use_case_EaR4JJ",
+        "use_case_exyTiJ",
+        "use_case_Cc8jkz",
+        "use_case_eTM3XD"
+      ],
+      "name": "Biz Co.Lab Ideal For",
+      "settings": {
+        "custom_class": "",
+        "accent_color": "#1d5da4",
+        "color_scheme": "scheme-1",
+        "label": "Perfect For",
+        "title": "Who Orders Biz Co.Lab?",
+        "intro": "<p>Any group that wants to look distinct, unified, and professional — not like everyone else in a catalogue polo.</p>",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "biz_colab_explainer_WaV6C8": {
+      "type": "biz-colab-explainer",
+      "blocks": {
+        "point_cFABFn": {
+          "type": "point",
+          "settings": {
+            "text": "<p><strong>Edge-to-edge, all-over coverage</strong> — the whole garment is your canvas, not just a chest patch.</p>"
+          }
+        },
+        "point_zfdGkw": {
+          "type": "point",
+          "settings": {
+            "text": "<p><strong>Unlimited colours at no extra cost</strong> — photographic gradients, patterns, and complex artwork all cost the same as a two-colour design.</p>"
+          }
+        },
+        "point_UWymjM": {
+          "type": "point",
+          "settings": {
+            "text": "<p><strong>No surface texture</strong> — the print is part of the fabric, so it feels just like unprinted cloth — soft, lightweight, breathable.</p>"
+          }
+        },
+        "point_c3HB9r": {
+          "type": "point",
+          "settings": {
+            "text": "<p><strong>Works on polyester only</strong> — all Biz Co.Lab fabrics are high-quality performance polyester, chosen specifically for sublimation results.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point_cFABFn",
+        "point_zfdGkw",
+        "point_UWymjM",
+        "point_c3HB9r"
+      ],
+      "name": "Biz Co.Lab Explainer",
+      "settings": {
+        "custom_class": "",
+        "accent_color": "#1d5da4",
+        "color_scheme": "",
+        "image": "shopify://shop_images/Gemini_Generated_Image_lupnf4lupnf4lupn.png",
+        "image_position": "left",
+        "image_tag_text": "Made to Your Design",
+        "label": "What Is Dye Sublimation?",
+        "title": "Ink Becomes the Fabric",
+        "intro": "<p>Unlike embroidery or heat transfer vinyl, dye sublimation converts ink into gas under heat and pressure, bonding it permanently with polyester fibres at a molecular level. The result is vivid, all-over colour with no raised surface, no hand-feel, and no risk of peeling.</p>",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "biz_colab_gallery_D6TF6P": {
+      "type": "biz-colab-gallery",
+      "blocks": {
+        "image_e3gkJ9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Homepage_Assets_-_Slider_2_DT.jpg",
+            "link": ""
+          }
+        },
+        "image_bWxiPU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Homepage_Assets_-_Slider_4_DT_-_updated.jpg",
+            "link": ""
+          }
+        },
+        "image_8bdaXn": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Homepage_Assets_-_Slider_5_DT.jpg",
+            "link": ""
+          }
+        },
+        "image_WccUEq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ConvertOut-Resized-Homepage_Assets_-_Slider_6_DT.jpg",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_e3gkJ9",
+        "image_bWxiPU",
+        "image_8bdaXn",
+        "image_WccUEq"
+      ],
+      "name": "Biz Co.Lab Gallery",
+      "settings": {
+        "custom_class": "",
+        "color_scheme": "",
+        "columns": 4,
+        "gap": 0
+      }
+    },
+    "biz_colab_styles_LtkGi6": {
+      "type": "biz-colab-styles",
+      "blocks": {
+        "style_8pmfnd": {
+          "type": "style",
+          "settings": {
+            "image": "shopify://shop_images/SG319L_bProduct_Black_White_01_DECTUNv.webp",
+            "icon_text": "👕",
+            "name": "Singlet",
+            "detail": "Style code: CLSG",
+            "features": "Eco Mesh, Diamond Knit, Stretch Pro",
+            "price": "",
+            "link": ""
+          }
+        },
+        "style_keJpq3": {
+          "type": "style",
+          "settings": {
+            "image": "shopify://shop_images/T800MS_Product_Navy_01_n8a57os.webp",
+            "icon_text": "👕",
+            "name": "Short Sleeve Tee",
+            "detail": "Style code: CLTS",
+            "features": "Set-In Sleeve, Raglan Sleeve, Eco Mesh, Diamond Knit, Stretch Pro",
+            "price": "",
+            "link": ""
+          }
+        },
+        "style_rJNewP": {
+          "type": "style",
+          "settings": {
+            "image": "shopify://shop_images/P106MS_bProduct_Black_SilverGrey_01_kuroUFY.webp",
+            "icon_text": "👔",
+            "name": "Short Sleeve Polo",
+            "detail": "Style code: CLPR",
+            "features": "Set-In Sleeve, Raglan Sleeve, 4 fabric options",
+            "price": "",
+            "link": ""
+          }
+        },
+        "style_krX4HR": {
+          "type": "style",
+          "settings": {
+            "image": "shopify://shop_images/ZH310_bProduct_Yellow_Black_01_Wyi62Gp.webp",
+            "icon_text": "👔",
+            "name": "Long Sleeve Polo",
+            "detail": "Style code: CLPR",
+            "features": "Set-In Sleeve, Raglan Sleeve, 4 fabric options",
+            "price": "",
+            "link": ""
+          }
+        },
+        "style_gep4mf": {
+          "type": "style",
+          "settings": {
+            "image": "shopify://shop_images/ZT360_bProduct_Navy_01_okpzmbv.webp",
+            "icon_text": "🧥",
+            "name": "Hoodie",
+            "detail": "Fleece Flex fabric",
+            "features": "Fleece Flex, Full coverage",
+            "price": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "style_8pmfnd",
+        "style_keJpq3",
+        "style_rJNewP",
+        "style_krX4HR",
+        "style_gep4mf"
+      ],
+      "name": "Biz Co.Lab Styles",
+      "settings": {
+        "custom_class": "",
+        "accent_color": "#1d5da4",
+        "color_scheme": "scheme-1",
+        "label": "Available Styles",
+        "title": "Five Styles.  Endless Possibilities.",
+        "intro": "<p>Choose the garment style that suits your team or event. All five are fully custom sublimated to your artwork and colours.</p>",
+        "footnote": "",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "biz_colab_fabrics_x6CBeP": {
+      "type": "biz-colab-fabrics",
+      "blocks": {
+        "fabric_g47cmE": {
+          "type": "fabric",
+          "settings": {
+            "fabric": "Diamond Knit",
+            "code": "YX2064",
+            "composition": "100% Polyester",
+            "weight": "150gsm",
+            "upf": "UPF 30",
+            "available": "All styles",
+            "best": "Budget-conscious orders, schools, events",
+            "badge_text": "Entry Price",
+            "badge_style": "accent"
+          }
+        },
+        "fabric_fjCwwr": {
+          "type": "fabric",
+          "settings": {
+            "fabric": "Eco Mesh",
+            "code": "JQ3001",
+            "composition": "100% Recycled Polyester",
+            "weight": "150gsm",
+            "upf": "UPF 50",
+            "available": "Singlet · Tee · Polo",
+            "best": "Sustainability-focused teams, active use",
+            "badge_text": "♻ Eco",
+            "badge_style": "eco"
+          }
+        },
+        "fabric_JmjgD7": {
+          "type": "fabric",
+          "settings": {
+            "fabric": "Stretch Pro",
+            "code": "JQ010",
+            "composition": "92% Polyester, 8% Spandex",
+            "weight": "180gsm",
+            "upf": "UPF 50",
+            "available": "Singlet · Tee · Polo",
+            "best": "High-movement sport — footy, netball, swimming, running",
+            "badge_text": "",
+            "badge_style": "accent"
+          }
+        },
+        "fabric_JrFUkh": {
+          "type": "fabric",
+          "settings": {
+            "fabric": "Premium Pique",
+            "code": "JQ2057",
+            "composition": "100% Polyester",
+            "weight": "160gsm",
+            "upf": "UPF 50",
+            "available": "Short & Long Sleeve Polo only",
+            "best": "Corporate and business-facing uniforms",
+            "badge_text": "Premium",
+            "badge_style": "accent"
+          }
+        },
+        "fabric_nV8N6W": {
+          "type": "fabric",
+          "settings": {
+            "fabric": "Fleece Flex",
+            "code": "",
+            "composition": "Polyester blend",
+            "weight": "—",
+            "upf": "—",
+            "available": "Hoodie only",
+            "best": "Cold-weather, training, casual team wear",
+            "badge_text": "",
+            "badge_style": "accent"
+          }
+        }
+      },
+      "block_order": [
+        "fabric_g47cmE",
+        "fabric_fjCwwr",
+        "fabric_JmjgD7",
+        "fabric_JrFUkh",
+        "fabric_nV8N6W"
+      ],
+      "name": "Biz Co.Lab Fabrics",
+      "settings": {
+        "custom_class": "",
+        "accent_color": "#1d5da4",
+        "color_scheme": "",
+        "label": "Fabric Options",
+        "title": "Pick Your Performance Fabric",
+        "intro": "<p>Each style is available in multiple fabric constructions. Match the fabric to the activity, budget, and performance requirements of your group.</p>",
+        "col_fabric": "Fabric",
+        "col_composition": "Composition",
+        "col_weight": "Weight",
+        "col_upf": "UPF",
+        "col_available": "Available On",
+        "col_best": "Best For",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "biz_colab_process_WccmKL": {
+      "type": "biz-colab-process",
+      "blocks": {
+        "step_VitgCq": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Get a Quote",
+            "description": "Tell us the style, fabric, quantities, sizes (Mens/Womens/Kids), and share your artwork — even a rough sketch helps. We'll also need your Pantone or CMYK colour codes for accurate colour matching."
+          }
+        },
+        "step_G6BD43": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Artwork & Mockup",
+            "description": "Once you approve the quote, we produce digital mockups for your review and sign-off. No production starts until you're happy with how it looks. We can create an EPS artwork file if you don't have one (fee applies)."
+          }
+        },
+        "step_RaAy8U": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Into Production",
+            "description": "Garments are custom made once artwork is approved. Lead time is approximately 6 weeks — this is the fastest turnaround available; no rush option exists for Biz Co.Lab orders."
+          }
+        },
+        "step_BpeGWQ": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Delivered",
+            "description": "Your finished garments arrive ready to wear. We'll send you a measuring guide before production so sizing is right first time. Names, numbers and custom labels are added during production — not after."
+          }
+        }
+      },
+      "block_order": [
+        "step_VitgCq",
+        "step_G6BD43",
+        "step_RaAy8U",
+        "step_BpeGWQ"
+      ],
+      "name": "Biz Co.Lab Process",
+      "settings": {
+        "custom_class": "",
+        "accent_color": "#1d5da4",
+        "color_scheme": "",
+        "anchor_id": "how-it-works",
+        "label": "The Process",
+        "title": "From Brief to Delivered",
+        "intro": "<p>Here's exactly what happens after you get in touch with Shirt City.</p>",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "biz_colab_pricing_FTVEQR": {
+      "type": "biz-colab-pricing",
+      "blocks": {
+        "price_AxT4Y6": {
+          "type": "price",
+          "settings": {
+            "item": "Singlet",
+            "price": "$58",
+            "unit": "ex GST · per piece",
+            "note": "Min. 10 pieces"
+          }
+        },
+        "price_Ji67zE": {
+          "type": "price",
+          "settings": {
+            "item": "S/S Tee",
+            "price": "$60",
+            "unit": "ex GST · per piece",
+            "note": "Min. 10 pieces"
+          }
+        },
+        "price_ciBheM": {
+          "type": "price",
+          "settings": {
+            "item": "S/S Polo",
+            "price": "$69",
+            "unit": "ex GST · per piece",
+            "note": "Min. 10 pieces"
+          }
+        },
+        "price_W8P73k": {
+          "type": "price",
+          "settings": {
+            "item": "L/S Polo",
+            "price": "$75",
+            "unit": "ex GST · per piece",
+            "note": "Min. 10 pieces"
+          }
+        },
+        "price_EktzUJ": {
+          "type": "price",
+          "settings": {
+            "item": "Hoodie",
+            "price": "$130",
+            "unit": "ex GST · per piece",
+            "note": "Min. 10 pieces"
+          }
+        }
+      },
+      "block_order": [
+        "price_AxT4Y6",
+        "price_Ji67zE",
+        "price_ciBheM",
+        "price_W8P73k",
+        "price_EktzUJ"
+      ],
+      "name": "Biz Co.Lab Pricing",
+      "settings": {
+        "custom_class": "",
+        "accent_color": "#1d5da4",
+        "color_scheme": "scheme-1",
+        "label": "Indicative Pricing",
+        "title": "Ballpark Figures to Get You Started",
+        "intro": "<p>Worst-case estimates at 10-piece minimum, premium fabric (ex GST). Your actual quote may be lower — especially at 50+ or 100+ pieces or with Diamond Knit fabric.</p>",
+        "disclaimer": "<p>Individual names, numbers, pockets, custom labels and pre-production samples are available at additional cost. Contact us for an accurate itemized quote.</p>",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "biz_colab_provenance_FBRCqE": {
+      "type": "biz-colab-provenance",
+      "blocks": {
+        "pill_HwztFN": {
+          "type": "pill",
+          "settings": {
+            "text": "Biz Collection",
+            "highlight": false
+          }
+        },
+        "pill_9HX9Qc": {
+          "type": "pill",
+          "settings": {
+            "text": "Biz Corporates",
+            "highlight": false
+          }
+        },
+        "pill_aDtptY": {
+          "type": "pill",
+          "settings": {
+            "text": "Biz Care",
+            "highlight": false
+          }
+        },
+        "pill_PRtRna": {
+          "type": "pill",
+          "settings": {
+            "text": "Syzmik",
+            "highlight": false
+          }
+        },
+        "pill_6pkQKx": {
+          "type": "pill",
+          "settings": {
+            "text": "Biz Co.Lab ✦",
+            "highlight": true
+          }
+        },
+        "info_card_aKRziF": {
+          "type": "info_card",
+          "settings": {
+            "title": "Quality Assurance",
+            "description": "Fashion Biz garments are subject to rigorous quality testing. Biz Co.Lab maintains the same quality standards as the rest of the range."
+          }
+        },
+        "info_card_QWFdV8": {
+          "type": "info_card",
+          "settings": {
+            "title": "Sizing Consistency",
+            "description": "Co.Lab garment sizing matches existing Fashion Biz styles — Action Polo, Balance Polo, Renegade Singlet — so you can order with confidence."
+          }
+        },
+        "info_card_E4KpaV": {
+          "type": "info_card",
+          "settings": {
+            "title": "Corporate Responsibility",
+            "description": "Fashion Biz operates a transparency-focused supply chain with a published Modern Slavery Statement and active sustainability programs."
+          }
+        }
+      },
+      "block_order": [
+        "pill_HwztFN",
+        "pill_9HX9Qc",
+        "pill_aDtptY",
+        "pill_PRtRna",
+        "pill_6pkQKx",
+        "info_card_aKRziF",
+        "info_card_QWFdV8",
+        "info_card_E4KpaV"
+      ],
+      "name": "Biz Co.Lab Provenance",
+      "settings": {
+        "custom_class": "",
+        "accent_color": "#1d5da4",
+        "color_scheme": "",
+        "label": "Brand Provenance",
+        "title": "Part of the Fashion Biz Family",
+        "intro": "<p>Biz Co.Lab is a custom sublimation range created by Fashion Biz — one of Australia's leading workwear and uniform manufacturers. Shirt City is a proud authorised stockist and decorator of all Fashion Biz brands.</p>",
+        "strip_label": "The Fashion Biz family of brands — all available at Shirt City",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "biz_colab_faq_QWD8zk": {
+      "type": "biz-colab-faq",
+      "blocks": {
+        "faq_46qTzw": {
+          "type": "faq",
+          "settings": {
+            "question": "What artwork do I need to provide?",
+            "answer": "<p>An EPS vector file is ideal. If you don't have one, we can create the artwork file for an additional fee. You'll also need to supply your Pantone or CMYK colour codes so we can match your brand colours precisely.</p>"
+          }
+        },
+        "faq_Tew6YY": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the minimum order?",
+            "answer": "<p>Just 10 pieces per selected style. So if you want singlets and hoodies, that's 10 singlets and 10 hoodies — the minimum applies per style, not across your whole order.</p>"
+          }
+        },
+        "faq_VaegqV": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does production take?",
+            "answer": "<p>Approximately 6 weeks from the time you sign off on the artwork. This is the fastest turnaround available — there is no rush or express option for Biz Co.Lab orders. Plan ahead if you have a fixed event or season date.</p>"
+          }
+        },
+        "faq_hWqnqp": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I get a pre-production sample?",
+            "answer": "<p>Yes, pre-production samples are available on request. Note that samples incur an additional cost and will add time to the overall lead time — factor this in when planning your timeline.</p>"
+          }
+        },
+        "faq_Vbnerd": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you add player names and numbers?",
+            "answer": "<p>Yes, names and numbers can be added, but they are available at an additional cost.</p>"
+          }
+        },
+        "faq_NCdUFJ": {
+          "type": "faq",
+          "settings": {
+            "question": "Are custom neck labels and pockets available?",
+            "answer": "<p>Yes — custom neck labels, pockets on tees and polos, and other extra details are all possible. Just let us know when you request your quote and we'll include these in the pricing.</p>"
+          }
+        },
+        "faq_WHnELh": {
+          "type": "faq",
+          "settings": {
+            "question": "What sizes are available?",
+            "answer": "<p>Ladies Shirts: 6–26 · Ladies Jumpers: XS–3XL · Kids Shirts: 4–14 · Kids Jumpers: 4–16<br/>We'll send you a measuring guide before production to help everyone select the right size. Garment sizing aligns with existing Fashion Biz styles (Action Polo, Balance Polo, Renegade Singlet).</p>"
+          }
+        },
+        "faq_epgEnG": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I mix styles in one order?",
+            "answer": "<p>Yes. The minimum of 10 pieces applies per style — so you could order 10 singlets, 10 tees, and 10 polos in the same order. Each style can also have different design variations.</p>"
+          }
+        },
+        "faq_tmn3W4": {
+          "type": "faq",
+          "settings": {
+            "question": "Is sublimation better than embroidery or screen printing?",
+            "answer": "<p>It depends on the application. Sublimation excels when you want all-over, full-colour coverage with no surface texture — ideal for sportswear, activewear and branded event gear. Embroidery remains the better choice for corporate shirts and jackets where a premium, tactile finish is preferred. Shirt City offers both — we can advise which suits your brief.</p>"
+          }
+        },
+        "faq_BgNnP9": {
+          "type": "faq",
+          "settings": {
+            "question": "Who makes Biz Co.Lab?",
+            "answer": "<p>Biz Co.Lab is a custom sublimation range from Fashion Biz — the parent brand behind Biz Collection, Biz Corporates, Biz Care, and Syzmik. Shirt City is an authorised Fashion Biz stockist and decorator based in Bunbury, Western Australia.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_46qTzw",
+        "faq_Tew6YY",
+        "faq_VaegqV",
+        "faq_hWqnqp",
+        "faq_Vbnerd",
+        "faq_NCdUFJ",
+        "faq_WHnELh",
+        "faq_epgEnG",
+        "faq_tmn3W4",
+        "faq_BgNnP9"
+      ],
+      "name": "Biz Co.Lab FAQ",
+      "settings": {
+        "custom_class": "",
+        "accent_color": "#1d5da4",
+        "color_scheme": "",
+        "label": "Common Questions",
+        "title": "FAQ",
+        "enable_schema": true,
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "biz_colab_cta_byYeLf": {
+      "type": "biz-colab-cta",
+      "blocks": {
+        "button_3YYAN8": {
+          "type": "button",
+          "settings": {
+            "label": "Request a Quote",
+            "link": "shopify://pages/contact",
+            "style": "solid"
+          }
+        },
+        "button_bxNA3J": {
+          "type": "button",
+          "settings": {
+            "label": "Call: +61 89791 3824",
+            "link": "tel:+61 89791 3824",
+            "style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "button_3YYAN8",
+        "button_bxNA3J"
+      ],
+      "name": "Biz Co.Lab CTA",
+      "settings": {
+        "custom_class": "",
+        "background_color": "#1d5da4",
+        "anchor_id": "get-a-quote",
+        "title": "Ready to Get Started?",
+        "subtext": "<p>Send us your garment style, fabric preference, quantities and artwork idea — we'll come back to you with a quote.</p>",
+        "footer_line": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
     "hero_HEGyXY": {
       "type": "hero",
       "blocks": {
@@ -132,6 +962,7 @@
         "text_eq9Gkz",
         "button_T7P7Dw"
       ],
+      "disabled": true,
       "name": "t:names.hero",
       "settings": {
         "custom_class": "cst-top banner",
@@ -385,6 +1216,7 @@
         "group_iBgHXe",
         "group_PaMAJG"
       ],
+      "disabled": true,
       "name": "t:names.multicolumn",
       "settings": {
         "custom_class": "cst-multi-column",
@@ -589,6 +1421,7 @@
           ]
         }
       },
+      "disabled": true,
       "name": "t:names.products_carousel",
       "settings": {
         "collection": "feature-products",
@@ -685,6 +1518,7 @@
         "text_w7Y64k",
         "button_7pKttM"
       ],
+      "disabled": true,
       "name": "t:names.hero",
       "settings": {
         "custom_class": "cst-middle-banner",
@@ -865,6 +1699,7 @@
       "block_order": [
         "group_EzxjaM"
       ],
+      "disabled": true,
       "name": "t:names.collections_grid",
       "settings": {
         "custom_class": "cst-collection-list",
@@ -966,6 +1801,7 @@
         "text_3aewjB",
         "button_Hgigwg"
       ],
+      "disabled": true,
       "name": "t:names.hero",
       "settings": {
         "custom_class": "cst-bottom-banner",
@@ -1006,6 +1842,19 @@
   },
   "order": [
     "main",
+    "biz_colab_hero_FpeyiL",
+    "biz_colab_specs_XEwtyB",
+    "biz_colab_why_4e3RRK",
+    "biz_colab_ideal_VWVMXh",
+    "biz_colab_explainer_WaV6C8",
+    "biz_colab_gallery_D6TF6P",
+    "biz_colab_styles_LtkGi6",
+    "biz_colab_fabrics_x6CBeP",
+    "biz_colab_process_WccmKL",
+    "biz_colab_pricing_FTVEQR",
+    "biz_colab_provenance_FBRCqE",
+    "biz_colab_faq_QWD8zk",
+    "biz_colab_cta_byYeLf",
     "hero_HEGyXY",
     "section_9knW6C",
     "product_list_xaM8PF",

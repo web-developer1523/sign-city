@@ -1,0 +1,233 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — CTA Strip
+  File: sections/biz-colab-cta.liquid
+  Accent-colour band: heading + subtext + buttons + address.
+  Each button = one block (label + link + style).
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-cta section-{{ section.id }}-padding"
+  id="{{ section.settings.anchor_id | default: 'get-a-quote' | handle }}"
+  style="--bizcl-cta-bg: {{ section.settings.background_color }};"
+>
+  <div class="bizcl-container">
+    {%- if section.settings.title != blank -%}
+      <h2 class="bizcl-cta__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subtext != blank -%}
+      <div class="bizcl-cta__sub rte">{{ section.settings.subtext }}</div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="bizcl-cta__buttons">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.label != blank -%}
+            <a
+              href="{{ block.settings.link | default: '#' }}"
+              class="bizcl-cta__btn bizcl-cta__btn--{{ block.settings.style }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.label }}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.footer_line != blank -%}
+      <p class="bizcl-cta__footer">{{ section.settings.footer_line }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+.bizcl-cta {
+  background: var(--bizcl-cta-bg, #1d5da4);
+  color: #fff;
+  text-align: center;
+}
+.bizcl-cta .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-cta__title {
+  font-size: clamp(1.8rem, 3.5vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.7rem;
+  color: #fff;
+}
+.bizcl-cta__sub {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 620px;
+  margin: 0 auto 2rem;
+}
+.bizcl-cta__sub p { margin: 0; }
+.bizcl-cta__buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.bizcl-cta__btn {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.95rem 2.25rem;
+  border-radius: 5px;
+  border: 1.5px solid transparent;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+.bizcl-cta__btn:hover { transform: translateY(-1px); }
+.bizcl-cta__btn--solid {
+  background: #fff;
+  color: var(--bizcl-cta-bg, #1d5da4);
+}
+.bizcl-cta__btn--solid:hover { opacity: 0.9; }
+.bizcl-cta__btn--outline {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.bizcl-cta__btn--outline:hover { background: rgba(255, 255, 255, 0.12); }
+.bizcl-cta__footer {
+  margin: 1.4rem 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media screen and (max-width: 749px) {
+  .bizcl-cta__buttons { flex-direction: column; }
+  .bizcl-cta__btn { width: 100%; }
+}
+{% endstylesheet %}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab CTA",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background colour",
+      "default": "#1d5da4",
+      "info": "Use your Shirt City brand blue."
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "The hero 'Get a Quote' button links to #get-a-quote.",
+      "default": "get-a-quote"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Ready to Get Started?"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "<p>Send us your garment style, fabric preference, quantities and artwork idea — we'll come back to you with a quote.</p>"
+    },
+    {
+      "type": "text",
+      "id": "footer_line",
+      "label": "Footer line",
+      "default": "Shirt City · 7 Hennessy Road, Bunbury WA 6230 · shirtcity.com.au"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Button label",
+          "default": "Request a Quote"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Button style",
+          "options": [
+            { "value": "solid", "label": "Solid (white)" },
+            { "value": "outline", "label": "Outline" }
+          ],
+          "default": "solid"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab CTA",
+      "blocks": [
+        { "type": "button", "settings": { "label": "Request a Quote", "style": "solid" } },
+        { "type": "button", "settings": { "label": "Call: (08) 9721 9800", "style": "outline" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

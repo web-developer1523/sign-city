@@ -1,0 +1,51 @@
+{% comment %} {%- liquid
+  assign custom_tags = 'tops, bottoms, mens, womens' | split: ', '
+  assign heading = 'Featured'
+-%}
+
+<div class="custom-tag-filters" data-base-url="{{ collection.url }}">
+  <span class="custom-tag-filters__heading">{{ heading }}</span>
+  <ul class="custom-tag-filters__list">
+    {%- for tag in custom_tags -%}
+      <li class="custom-tag-filters__item">
+        <label class="custom-tag-filters__label">
+          <input type="checkbox" class="custom-tag-filters__checkbox" value="{{ tag | handleize }}"{% if collection.current_tags contains tag %} checked{% endif %}>
+          <span class="custom-tag-filters__box" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M13 4.5 6.5 11 3 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="custom-tag-filters__text">{{ tag }}</span>
+        </label>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+<style>
+  .custom-tag-filters { border-top: var(--style-border-width, 1px) solid var(--color-border, #e3e3e3); padding-block: 16px; }
+  .custom-tag-filters__heading { display: block; font-weight: 600; color: var(--color-foreground, #111); margin-block-end: 14px; }
+  .custom-tag-filters__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .custom-tag-filters__label { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--color-foreground, #111); }
+  .custom-tag-filters__checkbox { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .custom-tag-filters__box { width: 18px; height: 18px; flex-shrink: 0; border: var(--style-border-width, 1px) solid var(--color-border, #999); border-radius: var(--style-border-radius-checkbox, 4px); display: inline-grid; place-content: center; transition: background-color .15s, border-color .15s; }
+  .custom-tag-filters__box svg { opacity: 0; color: var(--color-background, #fff); transition: opacity .15s; }
+  .custom-tag-filters__checkbox:checked + .custom-tag-filters__box { background: var(--color-foreground, #111); border-color: var(--color-foreground, #111); }
+  .custom-tag-filters__checkbox:checked + .custom-tag-filters__box svg { opacity: 1; }
+  .custom-tag-filters__checkbox:focus-visible + .custom-tag-filters__box { outline: 2px solid var(--color-foreground, #111); outline-offset: 2px; }
+</style>
+
+<script>
+  (function () {
+    document.querySelectorAll('.custom-tag-filters').forEach(function (root) {
+      if (root.dataset.bound) return;
+      root.dataset.bound = 'true';
+      var baseUrl = root.dataset.baseUrl;
+      var boxes = root.querySelectorAll('.custom-tag-filters__checkbox');
+      boxes.forEach(function (box) {
+        box.addEventListener('change', function () {
+          var tags = [];
+          boxes.forEach(function (b) { if (b.checked) tags.push(b.value); });
+          var path = baseUrl + (tags.length ? '/' + tags.join('+') : '');
+          window.location.href = path + window.location.search;
+        });
+      });
+    });
+  })();
+</script> {% endcomment %}

@@ -1,0 +1,310 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — Fabric Options (Comparison Table)
+  File: sections/biz-colab-fabrics.liquid
+  Heading + intro + comparison table. Column headers are
+  section settings (also used as mobile data-labels).
+  Each fabric = one block. Optional badge per row.
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-fabrics color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  style="--bizcl-accent: {{ section.settings.accent_color }};"
+>
+  <div class="bizcl-container">
+    {%- if section.settings.label != blank -%}
+      <p class="bizcl-eyebrow">{{ section.settings.label }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="bizcl-section-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="bizcl-section-intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <div class="bizcl-fabrics__scroll" role="region" aria-label="{{ section.settings.title | escape }}" tabindex="0">
+      <table class="bizcl-fabrics__table">
+        <thead>
+          <tr>
+            <th>{{ section.settings.col_fabric }}</th>
+            <th>{{ section.settings.col_composition }}</th>
+            <th>{{ section.settings.col_weight }}</th>
+            <th>{{ section.settings.col_upf }}</th>
+            <th>{{ section.settings.col_available }}</th>
+            <th>{{ section.settings.col_best }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <td data-label="{{ section.settings.col_fabric | escape }}">
+                <span class="bizcl-fabrics__name">{{ block.settings.fabric }}</span>
+                {%- if block.settings.code != blank -%}
+                  <span class="bizcl-fabrics__code">({{ block.settings.code }})</span>
+                {%- endif -%}
+              </td>
+              <td data-label="{{ section.settings.col_composition | escape }}">{{ block.settings.composition }}</td>
+              <td data-label="{{ section.settings.col_weight | escape }}">{{ block.settings.weight }}</td>
+              <td data-label="{{ section.settings.col_upf | escape }}">{{ block.settings.upf }}</td>
+              <td data-label="{{ section.settings.col_available | escape }}">{{ block.settings.available }}</td>
+              <td data-label="{{ section.settings.col_best | escape }}">
+                {{ block.settings.best }}
+                {%- if block.settings.badge_text != blank -%}
+                  <span class="bizcl-fabrics__badge bizcl-fabrics__badge--{{ block.settings.badge_style }}">
+                    {{- block.settings.badge_text -}}
+                  </span>
+                {%- endif -%}
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.bizcl-fabrics .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-fabrics .bizcl-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.6rem;
+}
+.bizcl-fabrics__scroll {
+  margin-top: 2.25rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.bizcl-fabrics__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.bizcl-fabrics__table thead tr {
+  background: var(--bizcl-accent);
+  color: #fff;
+}
+.bizcl-fabrics__table th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.bizcl-fabrics__table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  vertical-align: top;
+  opacity: 0.9;
+}
+.bizcl-fabrics__table tbody tr:last-child td { border-bottom: none; }
+.bizcl-fabrics__table tbody tr:hover td { background: rgba(0, 0, 0, 0.03); }
+.bizcl-fabrics__name { font-weight: 600; }
+.bizcl-fabrics__code {
+  font-size: 0.78rem;
+  opacity: 0.6;
+  margin-left: 0.25rem;
+}
+.bizcl-fabrics__badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  border-radius: 3px;
+  padding: 0.12rem 0.4rem;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.bizcl-fabrics__badge--accent { background: var(--bizcl-accent); }
+.bizcl-fabrics__badge--eco { background: #2d7a3a; }
+.bizcl-fabrics__badge--neutral { background: #555; }
+
+
+@media screen and (max-width: 992px) {
+.bizcl-fabrics__table td {
+    font-size: 13px;
+}
+}
+
+
+
+/* Mobile: transform rows into stacked cards with labels */
+/* @media screen and (max-width: 749px) {
+  .bizcl-fabrics__table thead { display: none; }
+  .bizcl-fabrics__table,
+  .bizcl-fabrics__table tbody,
+  .bizcl-fabrics__table tr,
+  .bizcl-fabrics__table td { display: block; width: 100%; }
+  .bizcl-fabrics__table tr {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .bizcl-fabrics__table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 0.6rem 0.9rem;
+    text-align: right;
+  }
+  .bizcl-fabrics__table td::before {
+    content: attr(data-label);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bizcl-accent);
+    text-align: left;
+    flex-shrink: 0;
+  }
+  .bizcl-fabrics__table tbody tr:hover td { background: none; }
+} */
+{% endstylesheet %}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab Fabrics",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow label",
+      "default": "Fabric Options"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Pick Your Performance Fabric"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>Each style is available in multiple fabric constructions. Match the fabric to the activity, budget, and performance requirements of your group.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Column headers"
+    },
+    { "type": "text", "id": "col_fabric", "label": "Column 1", "default": "Fabric" },
+    { "type": "text", "id": "col_composition", "label": "Column 2", "default": "Composition" },
+    { "type": "text", "id": "col_weight", "label": "Column 3", "default": "Weight" },
+    { "type": "text", "id": "col_upf", "label": "Column 4", "default": "UPF" },
+    { "type": "text", "id": "col_available", "label": "Column 5", "default": "Available On" },
+    { "type": "text", "id": "col_best", "label": "Column 6", "default": "Best For" },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fabric",
+      "name": "Fabric row",
+      "limit": 12,
+      "settings": [
+        { "type": "text", "id": "fabric", "label": "Fabric name", "default": "Fabric" },
+        { "type": "text", "id": "code", "label": "Code (optional)" },
+        { "type": "text", "id": "composition", "label": "Composition" },
+        { "type": "text", "id": "weight", "label": "Weight" },
+        { "type": "text", "id": "upf", "label": "UPF" },
+        { "type": "text", "id": "available", "label": "Available on" },
+        { "type": "text", "id": "best", "label": "Best for" },
+        { "type": "text", "id": "badge_text", "label": "Badge text (optional)" },
+        {
+          "type": "select",
+          "id": "badge_style",
+          "label": "Badge colour",
+          "options": [
+            { "value": "accent", "label": "Accent (blue)" },
+            { "value": "eco", "label": "Eco (green)" },
+            { "value": "neutral", "label": "Neutral (grey)" }
+          ],
+          "default": "accent"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab Fabrics",
+      "blocks": [
+        { "type": "fabric", "settings": { "fabric": "Diamond Knit", "code": "YX2064", "composition": "100% Polyester", "weight": "150gsm", "upf": "UPF 30", "available": "All styles", "best": "Budget-conscious orders, schools, events", "badge_text": "Entry Price", "badge_style": "accent" } },
+        { "type": "fabric", "settings": { "fabric": "Eco Mesh", "code": "JQ3001", "composition": "100% Recycled Polyester", "weight": "150gsm", "upf": "UPF 50", "available": "Singlet · Tee · Polo", "best": "Sustainability-focused teams, active use", "badge_text": "♻ Eco", "badge_style": "eco" } },
+        { "type": "fabric", "settings": { "fabric": "Stretch Pro", "code": "JQ010", "composition": "92% Polyester, 8% Spandex", "weight": "180gsm", "upf": "UPF 50", "available": "Singlet · Tee · Polo", "best": "High-movement sport — footy, netball, swimming, running" } },
+        { "type": "fabric", "settings": { "fabric": "Premium Pique", "code": "JQ2057", "composition": "100% Polyester", "weight": "160gsm", "upf": "UPF 50", "available": "Short & Long Sleeve Polo only", "best": "Corporate and business-facing uniforms", "badge_text": "Premium", "badge_style": "accent" } },
+        { "type": "fabric", "settings": { "fabric": "Fleece Flex", "code": "", "composition": "Polyester blend", "weight": "—", "upf": "—", "available": "Hoodie only", "best": "Cold-weather, training, casual team wear" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

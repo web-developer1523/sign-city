@@ -1,0 +1,412 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — Hero
+  File: sections/biz-colab-hero.liquid
+  Restyled to match the Shirt City store (blue accent, theme
+  fonts, title-case). Self-contained & scoped to this section.
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign accent = section.settings.accent_color
+  assign overlay = section.settings.overlay_opacity | divided_by: 100.0
+-%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-hero color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  style="--bizcl-accent: {{ accent }}; --bizcl-overlay: {{ overlay }};"
+>
+  {%- if section.settings.background_image != blank -%}
+    <div class="bizcl-hero__bg" aria-hidden="true">
+      {% comment %} {{
+        section.settings.background_image
+        | image_url: width: 2200
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          sizes: '100vw',
+          widths: '600, 900, 1200, 1600, 2000, 2200',
+          alt: ''
+      }} {% endcomment %}
+        <img src="{{ section.settings.background_image | image_url }}"/>
+    </div>
+    <div class="bizcl-hero__overlay" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="bizcl-container">
+    <div class="bizcl-hero__inner">
+      <div class="bizcl-hero__text">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="bizcl-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h1 class="bizcl-hero__title">{{ section.settings.title }}</h1>
+        {%- endif -%}
+
+        {%- if section.settings.subtitle != blank -%}
+          <p class="bizcl-hero__subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <div class="bizcl-hero__desc rte">{{ section.settings.description }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
+          <div class="bizcl-hero__cta">
+            {%- if section.settings.button_label != blank -%}
+              <a
+                href="{{ section.settings.button_link | default: '#' }}"
+                class="bizcl-btn bizcl-btn--primary"
+              >
+                {{ section.settings.button_label }}
+              </a>
+            {%- endif -%}
+            {%- if section.settings.button_label_2 != blank -%}
+              <a
+                href="{{ section.settings.button_link_2 | default: '#' }}"
+                class="bizcl-btn bizcl-btn--outline"
+              >
+                {{ section.settings.button_label_2 }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="bizcl-hero__badges">
+          {%- for block in section.blocks -%}
+            <div class="bizcl-hero__badge" {{ block.shopify_attributes }}>
+              <span class="bizcl-hero__badge-num">{{ block.settings.number | escape }}</span>
+              <span class="bizcl-hero__badge-label">{{ block.settings.label }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{%- comment -%} ── Scoped styles ── {%- endcomment -%}
+{% stylesheet %}
+.bnr-biz-cstt {
+    display: block;
+}
+.bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.bizcl-hero__bg,
+.bizcl-hero__bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.bizcl-hero__overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, rgba(15, 23, 42, calc(var(--bizcl-overlay) + 0.12)) 35%, rgb(15 23 42 / 2%));
+}
+.bizcl-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+.bizcl-hero__text { max-width: 620px; }
+
+.bizcl-eyebrow {
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #dbdbdb;
+    margin: 0 0 .75rem;
+}
+.bizcl-hero__title {
+    font-size: clamp(2.4rem,5.5vw,4.2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.01em;
+    margin: 0 0 .5rem;
+    color: #ffffff;
+    max-width: 217px;
+}
+.bizcl-hero__subtitle {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 1.25rem;
+}
+.bizcl-hero__desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 1.75rem;
+}
+.bizcl-hero__desc p { margin: 0; }
+
+/* Buttons — match store: solid blue + outline, small radius, title case */
+.bizcl-hero__cta { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.bizcl-btn {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.85rem 1.75rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+  border: 1.5px solid transparent;
+  text-align: center;
+}
+.bizcl-btn:hover { transform: translateY(-1px); }
+.bizcl-btn--primary { background: var(--bizcl-accent); color: #fff; }
+.bizcl-btn--primary:hover { opacity: 0.9; }
+.bizcl-btn--outline {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.bizcl-btn--outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Stat badges */
+.bizcl-hero__badges { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.bizcl-hero__badge {
+    background: #ffffff14;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    min-width: 130px;
+    max-width: 130px;
+}
+.bizcl-hero__badge-num {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bizcl-accent);
+}
+.bizcl-hero__badge-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.4;
+}
+
+/* Tablet / mobile */
+@media screen and (max-width: 749px) {
+  .bizcl-hero__inner { grid-template-columns: 1fr; gap: 28px; }
+  .bizcl-hero__badges {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .bizcl-hero__badge { flex: 1; min-width: 120px; }
+  .bizcl-hero__cta .bizcl-btn { flex: 1; }
+}
+@media screen and (max-width: 480px) {
+.bizcl-hero__cta {
+    flex-direction: column;
+}
+}
+{% endstylesheet %}
+
+{%- comment -%} Dawn-style responsive section padding {%- endcomment -%}
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    min-height: {{ section.settings.min_height | times: 0.7 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+      min-height: {{ section.settings.min_height }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab Hero",
+  "tag": "section",
+  "class": "section bnr-biz-cstt",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Image overlay darkness",
+      "default": 70
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4",
+      "info": "Use your Shirt City brand blue."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Shirt City × Fashion Biz"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Biz Co.Lab"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Custom Dye Sublimation Clothing"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Your design. Your colours. Printed into every fibre of the fabric. Biz Co.Lab is Fashion Biz's fully custom sublimated range — ideal for sports teams, clubs, events and businesses who demand garments that can't be found on any shelf.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "default": "Get a Quote"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "Secondary button label",
+      "default": "How It Works"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 360,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "label": "Minimum height",
+      "default": 540
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Stat badge",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "10"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Min. pieces per style"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab Hero",
+      "blocks": [
+        { "type": "badge", "settings": { "number": "10", "label": "Min. pieces per style" } },
+        { "type": "badge", "settings": { "number": "6", "label": "Week lead time" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

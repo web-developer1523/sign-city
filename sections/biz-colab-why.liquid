@@ -1,0 +1,311 @@
+{%- comment -%}
+  ============================================================
+  SECTION: Biz Co.Lab — Why (Three Pillars)
+  File: sections/biz-colab-why.liquid
+  Heading on a light band + a grid of image cards with
+  gradient overlay. Each card = one block.
+  ============================================================
+{%- endcomment -%}
+
+<div
+  class="{{ section.settings.custom_class }} bizcl-why color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  style="--bizcl-accent: {{ section.settings.accent_color }};"
+>
+  <div class="bizcl-container">
+    {%- if section.settings.label != blank -%}
+      <p class="bizcl-eyebrow">{{ section.settings.label }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="bizcl-section-title color-titlee">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="bizcl-section-intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="bizcl-container">
+    <div
+      class="bizcl-why__grid"
+      style="--bizcl-cols: {{ section.blocks.size | at_most: 4 }};"
+    >
+      {%- for block in section.blocks -%}
+        <div class="bizcl-why__card" {{ block.shopify_attributes }}>
+          <div class="bizcl-why__img">
+            {%- if block.settings.image != blank -%}
+              {% comment %} {{
+                block.settings.image
+                | image_url: width: 800
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: '(min-width: 990px) 33vw, 100vw',
+                  widths: '400, 600, 800, 1000',
+                  alt: block.settings.title
+              }} {% endcomment %}
+                <img src="{{ block.settings.image | image_url }}"/>
+            {%- else -%}
+              <div class="bizcl-why__img-ph" aria-hidden="true"></div>
+            {%- endif -%}
+          </div>
+          <div class="bizcl-why__overlay" aria-hidden="true"></div>
+          <div class="bizcl-why__content">
+            {%- if block.settings.icon_text != blank -%}
+              <span class="bizcl-why__icon" aria-hidden="true">{{ block.settings.icon_text }}</span>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="bizcl-why__title">{{ block.settings.title }}</h3>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+              <p class="bizcl-why__desc">{{ block.settings.description }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.bizcl-why .bizcl-container:nth-child(2) {
+width: 100%;
+max-width: 100%;
+padding:0;
+}
+
+.bizcl-why {
+background: #000;
+padding-bottom: 0!important;
+}
+.bizcl-why .bizcl-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.bizcl-why .bizcl-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bizcl-accent);
+  margin: 0 0 0.6rem;
+}
+.bizcl-section-title {
+    font-size: clamp(1.8rem,3.5vw,2.9rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    margin: 0 0 .9rem;
+    max-width: 429px;
+}
+.bizcl-section-title.color-titlee{
+color: #fff;
+}
+.bizcl-section-intro {
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 620px;
+  opacity: 0.85;
+}
+.bizcl-section-intro p { margin: 0; }
+
+.bizcl-why__grid {
+display: grid;
+grid-template-columns: repeat(var(--bizcl-cols, 3),1fr);
+gap: 0px;
+margin-top: 114px;
+}
+.bizcl-why__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.bizcl-why__img,
+.bizcl-why__img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.bizcl-why__img-ph {
+  position: absolute;
+  inset: 0;
+  background: #1f2937;
+}
+.bizcl-why__card:hover .bizcl-why__img img { transform: scale(1.04); }
+.bizcl-why__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.15) 55%, transparent 100%);
+}
+.bizcl-why__content {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem 1.6rem;
+  color: #fff;
+}
+.bizcl-why__icon {
+  display: block;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  color: var(--bizcl-accent);
+}
+.bizcl-why__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+  color: #fff;
+}
+.bizcl-why__desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
+
+@media screen and (max-width: 989px) {
+  .bizcl-why__grid { grid-template-columns: repeat(2, 1fr); }
+  .bizcl-why__grid {
+    margin-top: 67px;
+}
+}
+@media screen and (max-width: 749px) {
+  .bizcl-why__grid { grid-template-columns: 1fr; }
+  .bizcl-why__card { aspect-ratio: 16 / 10; }
+}
+
+@media screen and (max-width: 500px) {
+.bizcl-why__card {
+    aspect-ratio: 11 / 10;
+}
+}
+
+{% endstylesheet %}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Biz Co.Lab Why",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#1d5da4"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow label",
+      "default": "Why Biz Co.Lab"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Three Reasons to Choose Sublimation"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar card",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background image"
+        },
+        {
+          "type": "text",
+          "id": "icon_text",
+          "label": "Icon (emoji or symbol)",
+          "default": "✦"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Pillar title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Biz Co.Lab Why",
+      "blocks": [
+        { "type": "pillar", "settings": { "icon_text": "✦", "title": "Limitless Creativity", "description": "No limits on colour, pattern or placement. Full all-over printing means your entire garment is the canvas — logos, gradients, photographic prints, team designs. If you can design it, we can make it." } },
+        { "type": "pillar", "settings": { "icon_text": "◈", "title": "Durable Quality", "description": "Sublimation ink bonds permanently with the polyester fibres at a molecular level — it can't crack, peel or fade. Your garments look as sharp after 100 washes as they did on day one." } },
+        { "type": "pillar", "settings": { "icon_text": "♻", "title": "Eco-Friendly Process", "description": "Dye sublimation is a waterless printing process with zero garment waste. Eco Mesh fabric is made from 100% recycled polyester. A high-performance choice that's easier on the planet." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
